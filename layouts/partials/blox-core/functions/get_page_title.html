@@ -1,0 +1,13 @@
+{{/* Project override of blox-core's get_page_title: the homepage can carry a
+     fuller <title> (name plus role) through site.Params.marketing.seo.home_title,
+     so name searches in either script match. Other pages keep the module's logic. */}}
+{{ $title := "" }}
+{{ if .Params.seo.title }}
+  {{ $title = replace .Params.seo.title "{brand}" site.Title }}
+{{ else if and .IsHome site.Params.marketing.seo.home_title }}
+  {{ $title = site.Params.marketing.seo.home_title }}
+{{ else }}
+  {{ $title = .Title | default site.Title }}
+  {{ if ne $title site.Title }}{{ $title = printf "%s | %s" $title site.Title }}{{ end }}
+{{ end }}
+{{ return $title }}

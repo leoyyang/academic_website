@@ -7,7 +7,8 @@
 
 {{/* Attempt to load superuser (the main site author). */}}
 {{ $superuser := index (first 1 (where (where site.Pages "Section" "authors") "Params.superuser" true)) 0 }}
-{{ if eq site.Language.Lang "en" }}{{ $superuser = site.GetPage "authors/Leo Yang" }}{{ end }}
+{{/* Both languages have a stale legacy "admin" author; always use the current profile. */}}
+{{ with site.GetPage "authors/Leo Yang" }}{{ $superuser = . }}{{ end }}
 {{ $superuser_name := "" }}
 {{ $superuser_username := "" }}
 {{ $superuser_role := "" }}
@@ -40,10 +41,14 @@
 <meta name="description" content="{{ $desc }}" />
 
 {{/* Get all URL variations for the page. */}}
-{{ range .Translations }}
-  <link rel="alternate" hreflang="{{ .Lang }}" href="{{ .Permalink }}" />
+{{/* One hreflang per language, using each language's own code on every page
+     (the module mixed "zh"/"zh-Hans" and "en"/"en-us"), plus x-default. */}}
+{{ if .IsTranslated }}
+{{ range .AllTranslations }}
+  <link rel="alternate" hreflang="{{ .Language.LanguageCode | default .Lang }}" href="{{ .Permalink }}" />
+  {{ if eq .Lang "en" }}<link rel="alternate" hreflang="x-default" href="{{ .Permalink }}" />{{ end }}
 {{ end }}
-<link rel="alternate" hreflang="{{ site.LanguageCode | default "en-us" }}" href="{{ .Permalink }}" />
+{{ end }}
 <link rel="canonical" href="{{ .Permalink }}" />
 
 {{/* Progressive Web App (PWA) Manifest */}}
@@ -65,7 +70,12 @@
 {{ $has_logo := fileExists "assets/media/logo.png" | or (fileExists "assets/media/logo.svg") }}
 {{ $og_image := "" }}
 {{ $twitter_card := "summary_large_image" }}
-{{ if (and (eq .Kind "term") $avatar_image) }}
+{{ $home_avatar := "" }}{{ if .IsHome }}{{ with $superuser }}{{ $home_avatar = .Resources.GetMatch "avatar*" }}{{ end }}{{ end }}
+{{ if $home_avatar }}
+  {{/* Homepage shares the profile photo rather than the generic site icon. */}}
+  {{ $og_image = ($home_avatar.Fill "600x600 Center").Permalink }}
+  {{ $twitter_card = "summary" }}
+{{ else if (and (eq .Kind "term") $avatar_image) }}
   {{/* Match image processing in About widget to prevent generating more images than necessary. */}}
   {{ $og_image = ($avatar_image.Fill "270x270 Center").Permalink }}
   {{ $twitter_card = "summary" }}
@@ -141,3 +151,5 @@
 
 {{/* JSONLD page metadata. */}}
 {{ partial "jsonld/main" (dict "page" . "summary" $desc) }}
+{{ if .IsHome }}{{ partial "seo/person.html" . }}{{ end }}
+{{ if and .IsPage (eq .Type "publication") }}{{ partial "seo/citation_meta.html" . }}{{ end }}

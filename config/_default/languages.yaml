@@ -13,7 +13,8 @@ en:
     last_updated: '2026-09-05'
     marketing:
       seo:
-        description: 'Leo Y. Yang at Hong Kong Baptist University. Research on digital political economy, AI, labor markets, and reproducible social science.'
+        home_title: 'Leo Y. Yang (杨阳) | Research Assistant Professor, HKBU'
+        description: 'Leo Y. Yang (HKBU School of Business) studies how AI and digital technologies reshape work, political institutions, and the practice of social science.'
         site_type: Person
     appearance:
       theme_day: minimal
@@ -42,6 +43,11 @@ zh:
  params:
    description: 研究助理教授
    plugins_js: [english]
+   marketing:
+     seo:
+       home_title: '杨阳 Leo Y. Yang | 香港浸会大学商学院研究助理教授'
+       description: '杨阳（Leo Y. Yang），香港浸会大学商学院会计、经济与金融学系研究助理教授，研究人工智能与数字技术如何重塑工作、政治制度和社会科学的研究实践。'
+       site_type: Person
    appearance:
      theme_day: minimal
      theme_night: dark

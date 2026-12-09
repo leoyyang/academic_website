@@ -1,12 +1,12 @@
 ---
-title: "Do Winners Spread More Words? Factional Competition and Local Media Reports on Negative News in Autocracy"
+title: "Do winners spread more words? Factional competition and local media reports on corruption investigation in China"
 
 # Authors
 # If you created a profile for a user (e.g. the default `admin` user), write the username (folder name) here 
 # and it will be replaced with their full name and linked to their profile.
 authors:
 - Ji Yeon Hong
-- Leo Yang
+- Leo Y. Yang
 
 # Author notes (optional)
 author_notes:
@@ -14,8 +14,9 @@ author_notes:
 - ""
 - "Corresponding Author"
 
-date: "2022-08-15T00:00:00Z"
-doi: ""
+# Issue month: April 2024. The first of the month is used for sorting only.
+date: "2024-04-01T00:00:00Z"
+doi: "10.1017/psrm.2022.35"
 
 # Schedule page publish date (NOT publication's date).
 publishDate: "2022-08-15T00:00:00Z"
@@ -46,7 +47,7 @@ links:
   url: "https://www.cambridge.org/core/services/aop-cambridge-core/content/view/D71BBF37956AE561F7875081EEE36F8F/S2049847022000358a.pdf"
   icon_pack: "fas"
   icon: "file-pdf"
-- name: "Post-Print"
+- name: "Publisher version"
   url: "https://doi.org/10.1017/psrm.2022.35"
   icon_pack: "fas"
   icon: "external-link-alt"

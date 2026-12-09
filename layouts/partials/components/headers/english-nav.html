@@ -6,7 +6,7 @@
     <div class="brand-lockup">
       <a class="english-brand" href="{{ "/" | relLangURL }}">{{ if eq site.Language.Lang "zh" }}杨阳{{ else }}Leo Y. Yang{{ end }}</a>
       <button class="brand-badge" type="button" aria-label="{{ $badgeLabel }}" aria-describedby="adventist-tooltip" aria-controls="adventist-tooltip" aria-expanded="false"><span class="brand-eto" aria-hidden="true"></span></button>
-      <div class="adventist-tooltip" id="adventist-tooltip" role="tooltip">
+      <div class="adventist-tooltip" id="adventist-tooltip" role="tooltip" data-nosnippet>
         {{ partial "english/adventist-wordmark.html" . }}
         <span class="sr-only">AI Adventist</span>
         {{ if eq site.Language.Lang "zh" }}<span class="adventist-label">AI 降临派</span>{{ end }}

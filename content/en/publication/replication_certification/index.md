@@ -27,4 +27,8 @@ url_project: "https://certify.iq.harvard.edu/"
 
 [Read the paper (PDF)](https://arxiv.org/pdf/2611.09214) · [BibTeX citation](cite.bib)
 
-Certify is currently available in beta. Certification makes the deposited computational record checkable; assessing the scientific conclusions remains a separate task.
+Certify is currently available in beta.
+
+## What the certificate verifies
+
+The certificate links a specific set of deposited files to the output recorded during a run. It helps readers check that record without rerunning the full analysis. It does not establish that the research design is valid or that the scientific conclusions follow. For the protocol and its assumptions, see the [paper on arXiv](https://arxiv.org/abs/2611.09214).

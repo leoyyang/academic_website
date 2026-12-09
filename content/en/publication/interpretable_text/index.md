@@ -7,7 +7,7 @@ title: "Interpretable Discriminative Text Representations via Agreement and Labe
 authors:
 - Tong Wang
 - Yiqing Xu
-- Leo Yang
+- Leo Yang Yang
 
 # Author notes (optional)
 author_notes:
@@ -27,7 +27,7 @@ publishDate: "2026-05-20T00:00:00Z"
 publication_types: ["3"]
 
 # Publication name and optional abbreviated publication name.
-publication: "NeurIPS 2026 Workshop on Interpretability for Discovery"
+publication: "Preprint · arXiv:2605.20693"
 publication_highlight: true
 # publication_short: Working Paper
 
@@ -47,8 +47,6 @@ links:
   url: "https://arxiv.org/abs/2605.20693"
   icon_pack: "ai"
   icon: "arxiv"
-- name: "Interp4Discovery"
-  url: "https://interpretability4discovery.github.io/"
 
 url_pdf: ''
 url_code: ''
@@ -82,4 +80,6 @@ projects:
 slides: ""
 ---
 
-Workshop version: *“Agreement-Tested Coordinates: When Named Features Can Support Discovery, and When They Cannot.”*
+## Related workshop poster
+
+[*Agreement-Tested Coordinates: When Named Features Can Support Discovery, and When They Cannot*](https://interpretability4discovery.github.io/papers.html#session-1) was accepted for the NeurIPS 2026 Workshop on Interpretability for Discovery. The citation and DOI above refer to the arXiv preprint, not the poster.

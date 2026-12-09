@@ -77,3 +77,7 @@ projects:
 # Slides (optional).
 slides: ""
 ---
+
+## What the data measure
+
+The study separates what employers ask applicants to bring (job requirements) from what they expect new hires to do (tasks). These are measures of what employers advertise, not direct observations of hiring, time spent on tasks, or firm adoption of AI. The [working paper](https://arxiv.org/abs/2608.26924) documents the corpus, the classification method, and its validation.

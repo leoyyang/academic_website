@@ -75,6 +75,20 @@ projects:
 #   E.g. `slides: "example"` references `content/slides/example/index.md`.
 #   Otherwise, set `slides: ""`.
 slides: ""
+
+# Plain-language key points and Q&A, drawn from the abstract (shown on the page and used in FAQ structured data).
+key_points:
+  - "Using online sales data from JD (JingDong), the chapter documents the patterns, trends and main features of China's e-commerce."
+  - "Online consumer spending rises with regional income."
+  - "Spending differs across regions and age cohorts, and consumers in the eastern region spend the most online."
+  - "The best-selling products on JD are cell phones, followed by food and beverages, makeup and cosmetics, digital products, and lifestyle and travel goods."
+faq:
+  - q: "What data does the chapter use?"
+    a: "Online sales data from JD (JingDong), including its festival sales."
+  - q: "Where in China do people spend the most online?"
+    a: "Consumers in the eastern region show the strongest online spending capacity."
+  - q: "What sells best on JD?"
+    a: "Cell phones, followed by food and beverages, makeup and cosmetics, digital products, and lifestyle and travel goods."
 ---
 
 <!-- {{% callout note %}}

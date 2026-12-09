@@ -79,6 +79,20 @@ projects:
 #   E.g. `slides: "example"` references `content/slides/example/index.md`.
 #   Otherwise, set `slides: ""`.
 slides: ""
+
+# Plain-language key points and Q&A, drawn from the abstract (shown on the page and used in FAQ structured data).
+key_points:
+  - "Using a large corpus of central and local Chinese policy documents published between 2006 and 2017, the project describes how policy initiatives spread through the bureaucracy."
+  - "It identifies three patterns of diffusion: top-down, bottom-up and hybrid."
+  - "Truly bottom-up diffusion is rare under both Hu and Xi."
+  - "Under Xi, top-down diffusion surpassed hybrid diffusion as the dominant mode."
+faq:
+  - q: "What are the three diffusion patterns?"
+    a: "Top-down, where a central policy signal comes before local diffusion; bottom-up, where local diffusion comes first and is not changed by later central signals; and hybrid, where limited local diffusion is greatly boosted by a central signal."
+  - q: "How did policy diffusion change from Hu to Xi?"
+    a: "Bottom-up diffusion was rare under both leaders. Under Xi, top-down diffusion became the dominant mode, which suggests more initiatives are formulated entirely from the top."
+  - q: "Why use a document corpus?"
+    a: "Earlier research relied mostly on case studies of a specific policy area or locality. A corpus of central and local policy documents describes diffusion more broadly and offers a new way to study policymaking in China."
 ---
 
 <!-- {{% callout note %}}

@@ -90,6 +90,20 @@ projects:
 #   E.g. `slides: "example"` references `content/slides/example/index.md`.
 #   Otherwise, set `slides: ""`.
 slides: ""
+
+# Plain-language key points and Q&A, drawn from the abstract (shown on the page and used in FAQ structured data).
+key_points:
+  - "Using reports in Chinese national and local newspapers from 2000 to 2014 together with data on elite networks, the paper studies how factional competition shapes local coverage of negative political news."
+  - "Local bureaucrats connected to strong national leaders tend to criticize members of weaker factions in politically damaging reports."
+  - "These reports harm the promotion prospects of the provincial leaders they cover, further weakening already weak factions."
+  - "Loyalty-based competition among elites tilts an already uneven playing field and helps concentrate power in China."
+faq:
+  - q: "Who publishes damaging political news in China's local press?"
+    a: "The paper finds that local bureaucrats connected to strong national leaders tend to criticize members of weaker factions."
+  - q: "Do these reports have consequences?"
+    a: "Yes. They harm the promotion prospects of the provincial leaders who are reported on."
+  - q: "What data does the paper use?"
+    a: "News reports in Chinese national and local newspapers from 2000 to 2014, combined with data on the networks of political elites."
 ---
 
 <!-- {{% callout note %}}

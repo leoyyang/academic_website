@@ -94,6 +94,22 @@ projects:
 #   E.g. `slides: "example"` references `content/slides/example/index.md`.
 #   Otherwise, set `slides: ""`.
 slides: ""
+
+# Plain-language key points and Q&A, drawn from the abstract (shown on the page and used in FAQ structured data).
+key_points:
+  - "Within four months of China's July 2021 Double Reduction Policy, which banned for-profit academic tutoring, online job postings by tutoring-related firms fell 89%, new tutoring-related firms fell 50%, and firm exits tripled."
+  - "Cities with 10,000 (2%) more children lost 50 (3.7%) more education-related job openings, and saw 0.3 (5.9%) fewer firm entries and 0.1 (1.3%) more firm exits per month."
+  - "Arts and sports tutoring businesses, which the policy did not target and in fact encouraged, were also hit hard. The paper links this partly to shared ownership between academic and non-academic tutoring firms."
+  - "Back-of-the-envelope calculations put the national cost at 3 million jobs lost in four months and at least 11 billion RMB of value-added tax lost in 18 months."
+faq:
+  - q: "What policy does the paper study?"
+    a: "China's Double Reduction Policy, introduced in July 2021, which banned for-profit academic private tutoring."
+  - q: "What data does it use?"
+    a: "Two new datasets: online job postings and firm registration records."
+  - q: "Did the ban affect businesses it did not target?"
+    a: "Yes. Arts and sports tutoring businesses were also heavily affected, even though the policy encouraged non-academic activities. The paper explains this partly by ownership ties between academic and non-academic tutoring firms."
+  - q: "How large were the losses?"
+    a: "Back-of-the-envelope calculations suggest 3 million jobs lost within four months and at least 11 billion RMB of value-added tax lost over 18 months nationwide."
 ---
 
 <!-- {{% callout note %}}

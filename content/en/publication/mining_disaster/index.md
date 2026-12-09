@@ -64,4 +64,18 @@ projects:
 
 # Slides (optional).
 slides: ""
+
+# Plain-language key points and Q&A, drawn from the abstract (shown on the page and used in FAQ structured data).
+key_points:
+  - "The paper links official coal-mine accident records, newspaper reports and the career histories of prefecture party secretaries in China for 2003 to 2012."
+  - "Conditional on fatalities and other observed characteristics, greater coverage by non-local media is associated with less favorable career outcomes."
+  - "The paper interprets this through the incentives of provincial leaders, who evaluate local officials while facing scrutiny of their own response to failures."
+  - "Publicity may therefore change personnel incentives even when the failure is already in official records."
+faq:
+  - q: "Why would news coverage matter if accidents are already in official records?"
+    a: "Provincial authorities oversee the local press and appoint prefecture leaders, and they also face scrutiny of their own response to failures. Publicity may therefore change their personnel decisions even when official information is available."
+  - q: "What does the paper find?"
+    a: "Conditional on fatalities and other observed characteristics, greater non-local coverage of coal-mine accidents is associated with less favorable career outcomes for prefecture party secretaries."
+  - q: "What data does it use?"
+    a: "Official coal-mine accident records, newspaper reports, and prefecture party secretaries' career histories for 2003 to 2012. The records include accidents without matched newspaper coverage."
 ---

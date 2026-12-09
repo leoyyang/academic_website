@@ -1,0 +1,29 @@
+{{- /* /llms-full.txt: every publication with its abstract, plain-language key points and Q&A,
+       for AI assistants and answer engines (llmstxt.org convention). English site only. */ -}}
+{{- $a := site.GetPage "authors/Leo Yang" -}}
+{{- if ne site.Language.Lang "zh" -}}
+# {{ $a.Title }}: research in full
+
+> Abstracts, key points and Q&A for every paper on {{ "/" | absURL }}. Short version: {{ "llms.txt" | absURL }}
+{{ range (where site.RegularPages "Type" "publication").ByDate.Reverse }}
+## {{ .Title }}
+
+- Authors: {{ delimit (apply .Params.authors "replace" "." "admin" $a.Title) ", " }}
+- Venue: {{ with .Params.publication }}{{ plainify . }}{{ else }}Working paper{{ end }}, {{ .Date.Format "2006" }}
+{{- with .Params.doi }}
+- DOI: https://doi.org/{{ . }}{{ end }}
+- Page: {{ .Permalink }}
+{{ with .Params.abstract }}
+Abstract: {{ plainify . | htmlUnescape }}
+{{ end }}
+{{- with .Params.key_points }}
+Key points:
+{{ range . }}- {{ . }}
+{{ end }}{{ end }}
+{{- with .Params.faq }}
+Q&A:
+{{ range . }}Q: {{ .q }}
+A: {{ .a }}
+{{ end }}{{ end }}
+{{- end }}
+{{- end -}}

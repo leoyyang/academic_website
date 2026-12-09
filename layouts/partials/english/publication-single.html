@@ -5,6 +5,7 @@
   {{ partial "english/paper-links.html" . }}
   {{ if or (ne site.Language.Lang "zh") (ne .Params.summary .Params.abstract) }}{{ with .Params.summary }}<div class="paper-takeaway"><p class="eyebrow">{{ partial "english/ui-text.html" "At a glance" }}</p><p>{{ . | markdownify }}</p></div>{{ end }}{{ end }}
   {{ with .Params.abstract }}<section class="full-abstract"><h2>{{ partial "english/ui-text.html" "Abstract" }}</h2><div>{{ . | markdownify }}</div></section>{{ end }}
+  {{ partial "english/paper-explainer.html" . }}
   {{ if ne .Language.Lang "en" }}{{ with .Params.related_tool }}<aside class="related-resource"><span>{{ partial "english/ui-text.html" "Related research tool" }}</span><a href="{{ .url }}">{{ .name }} ↗</a></aside>{{ end }}{{ end }}
   <div class="article-style">{{ .Content }}</div>
   {{ partial "english/continue-exploring.html" . }}

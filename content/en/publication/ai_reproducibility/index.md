@@ -99,6 +99,22 @@ projects:
 #   E.g. `slides: "example"` references `content/slides/example/index.md`.
 #   Otherwise, set `slides: ""`.
 slides: ""
+
+# Plain-language key points and Q&A, drawn from the abstract (shown on the page and used in FAQ structured data).
+key_points:
+  - "ReproAI retrieves replication materials, rebuilds the software environment, runs the original code, and compares the resulting regression estimates with those reported in the paper."
+  - "In a stratified sample of 384 studies from three political science journals, 254 had accessible data and executable code."
+  - "In 193 of those 254 studies (76.0%), every assessed main-text regression coefficient matched at the precision shown in the paper."
+  - "The check compares regression point estimates. It does not cover every research output, and it does not establish that a study's conclusions are correct."
+faq:
+  - q: "What is ReproAI?"
+    a: "An AI-assisted workflow for large-scale replication. It retrieves replication materials, reconstructs the software environment, runs the original code, and compares the regression point estimates with those in the paper."
+  - q: "How many studies reproduced?"
+    a: "Of 384 sampled studies, 254 had accessible data and executable code. In 193 of those 254 (76.0%), every assessed main-text regression coefficient matched the published value at the precision shown in the paper."
+  - q: "Does a match mean a study's conclusions are right?"
+    a: "No. The check covers regression point estimates. It does not cover all research outputs or establish that the scientific conclusions are correct."
+  - q: "Which version of the paper do these numbers come from?"
+    a: "The June 2026 preprint, arXiv:2602.16733, version 3."
 ---
 
 <!-- {{% callout note %}}

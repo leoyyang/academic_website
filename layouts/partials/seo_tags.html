@@ -153,3 +153,4 @@
 {{ partial "jsonld/main" (dict "page" . "summary" $desc) }}
 {{ if .IsHome }}{{ partial "seo/person.html" . }}{{ end }}
 {{ if and .IsPage (eq .Type "publication") }}{{ partial "seo/citation_meta.html" . }}{{ end }}
+{{ partial "seo/page_extra.html" . }}

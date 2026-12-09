@@ -1,0 +1,3 @@
+{{- /* Plain-language key points and Q&A from the publication's front matter (key_points, faq). */ -}}
+{{ with .Params.key_points }}<section class="paper-explainer"><h2>{{ partial "english/ui-text.html" "Key points" }}</h2><ul>{{ range . }}<li>{{ . | markdownify }}</li>{{ end }}</ul></section>{{ end }}
+{{ with .Params.faq }}<section class="paper-faq"><h2>{{ partial "english/ui-text.html" "Questions and answers" }}</h2>{{ range . }}<div class="faq-item"><h3>{{ .q }}</h3><p>{{ .a | markdownify }}</p></div>{{ end }}</section>{{ end }}

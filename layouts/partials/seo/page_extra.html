@@ -1,0 +1,35 @@
+{{- /* Extra structured data: FAQPage on publication pages that have a faq list,
+       Dataset on the job tracker page, and an ItemList of research tools on the home page.
+       Only facts already shown on the site are used. */ -}}
+{{- $person_id := printf "%s#person" ("/" | absURL) -}}
+{{- if and .IsPage (eq .Type "publication") .Params.faq -}}
+  {{- $qs := slice -}}
+  {{- range .Params.faq -}}
+    {{- $qs = $qs | append (dict "@type" "Question" "name" .q "acceptedAnswer" (dict "@type" "Answer" "text" .a)) -}}
+  {{- end -}}
+  {{- $faq := dict "@context" "https://schema.org" "@type" "FAQPage" "url" .Permalink "inLanguage" site.LanguageCode "about" (dict "@type" "ScholarlyArticle" "name" .Title "url" .Permalink) "mainEntity" $qs -}}
+<script type="application/ld+json">{{ $faq | jsonify | safeJS }}</script>
+{{- end -}}
+{{- if eq .Layout "job-tracker" -}}
+  {{- $ds := dict "@context" "https://schema.org" "@type" "Dataset" "name" .Title "description" .Params.summary "url" .Permalink "inLanguage" "en" "isAccessibleForFree" true "publisher" (dict "@type" "Person" "@id" $person_id "name" "Leo Y. Yang") "spatialCoverage" (dict "@type" "Place" "name" "China") "variableMeasured" "Daily job-posting counts by recruitment platform" "conditionsOfAccess" "Public dashboard for academic use. Raw data access by request; commercial use or redistribution is not permitted without authorisation." -}}
+  {{- with site.GetPage "publication/job_ads_pulse" -}}{{- $ds = merge $ds (dict "subjectOf" (dict "@type" "ScholarlyArticle" "name" .Title "url" .Permalink)) -}}{{- end -}}
+<script type="application/ld+json">{{ $ds | jsonify | safeJS }}</script>
+{{- end -}}
+{{- if and .IsHome (eq site.Language.Lang "en") -}}
+  {{- $items := slice -}}
+  {{- with site.GetPage "/home" -}}{{- range .Resources.ByType "page" -}}{{- if eq .Params.widget "research-tools" -}}
+    {{- range $i, $t := .Params.tools -}}
+      {{- $url := (index $t.links 0).url | absURL -}}
+      {{- $type := cond (in (slice "tracker" "gazetteer") $t.logo) "Dataset" "SoftwareApplication" -}}
+      {{- $thing := dict "@type" $type "name" $t.name "description" $t.desc "url" $url -}}
+      {{- if eq $type "SoftwareApplication" -}}{{- $thing = merge $thing (dict "applicationCategory" "ResearchApplication") -}}{{- end -}}
+      {{- $same := slice -}}{{- range after 1 $t.links -}}{{- $same = $same | append (.url | absURL) -}}{{- end -}}
+      {{- with $same -}}{{- $thing = merge $thing (dict "sameAs" .) -}}{{- end -}}
+      {{- with $t.related -}}{{- with site.GetPage (printf "publication/%s" .) -}}{{- $thing = merge $thing (dict "subjectOf" (dict "@type" "ScholarlyArticle" "name" .Title "url" .Permalink)) -}}{{- end -}}{{- end -}}
+      {{- $items = $items | append (dict "@type" "ListItem" "position" (add $i 1) "item" $thing) -}}
+    {{- end -}}
+  {{- end -}}{{- end -}}{{- end -}}
+  {{- with $items -}}
+<script type="application/ld+json">{{ dict "@context" "https://schema.org" "@type" "ItemList" "name" "Software & Data" "itemListElement" . | jsonify | safeJS }}</script>
+  {{- end -}}
+{{- end -}}

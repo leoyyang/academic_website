@@ -50,8 +50,13 @@ outputFormats:
     mediaType: text/plain
     isPlainText: true
     notAlternative: true
+  llmsfull:
+    baseName: llms-full
+    mediaType: text/plain
+    isPlainText: true
+    notAlternative: true
 outputs:
-  home: [HTML, RSS, JSON, WebAppManifest, headers, redirects, llms]
+  home: [HTML, RSS, JSON, WebAppManifest, headers, redirects, llms, llmsfull]
   section: [HTML, RSS]
 imaging:
   resampleFilter: lanczos

@@ -84,6 +84,19 @@ projects:
 #   E.g. `slides: "example"` references `content/slides/example/index.md`.
 #   Otherwise, set `slides: ""`.
 slides: ""
+
+# Plain-language key points and Q&A, drawn from the abstract (shown on the page and used in FAQ structured data).
+key_points:
+  - "Using 163,301 firm-year observations from Chinese industrial enterprises for 2004 to 2014, the study finds that robot adoption is positively related to reductions in pollution emissions."
+  - "Mechanism tests suggest robots raise productivity and ease financial constraints, which increases emission reductions."
+  - "The effect is stronger for firms in regions with strong environmental regulation, firms with efficient pollution treatment, technology-intensive firms, listed firms and state-owned enterprises."
+faq:
+  - q: "Is robot adoption linked to lower pollution?"
+    a: "In this sample of Chinese industrial firms, robot adoption is positively related to reductions in pollution emissions."
+  - q: "Through what channels?"
+    a: "Mechanism tests point to higher productivity and relaxed financial constraints."
+  - q: "Which firms show the strongest effect?"
+    a: "Firms headquartered in regions with strong environmental regulation, firms with efficient pollution treatment, technology-intensive firms, listed firms and state-owned enterprises."
 ---
 
 <!-- {{% callout note %}}

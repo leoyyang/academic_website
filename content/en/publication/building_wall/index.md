@@ -86,6 +86,22 @@ projects:
 #   E.g. `slides: "example"` references `content/slides/example/index.md`.
 #   Otherwise, set `slides: ""`.
 slides: ""
+
+# Plain-language key points and Q&A, drawn from the abstract (shown on the page and used in FAQ structured data).
+key_points:
+  - "On April 28, 2022, Sina Weibo suddenly began showing users' locations. The study compares millions of time-stamped comments on 165 leading government and media accounts before and after the change."
+  - "Overseas users, whom the policy appeared intended to deter, did not engage any less."
+  - "Domestic users became much less willing to comment on local issues outside their own province. The drop was largest among out-of-province commenters and for critical comments."
+  - "Using large language models, the study shows that location disclosure triggered more regionally discriminatory replies, which raised the perceived risk of commenting across provinces."
+faq:
+  - q: "What changed on Weibo?"
+    a: "On April 28, 2022, Sina Weibo, China's largest microblogging platform, began displaying the location of users who post and comment."
+  - q: "Did location labels reduce overseas criticism?"
+    a: "No. The study finds no reduction in overseas users' engagement."
+  - q: "Whose behavior did change?"
+    a: "Domestic users commented much less on local issues in other provinces, especially out-of-province commenters, and criticism was curtailed the most."
+  - q: "Why does this matter?"
+    a: "The findings suggest that authoritarian regimes can reinforce censorship not only through top-down control, but also by mobilizing social divisions, here regional ones, to suppress dissent and fragment public discourse."
 ---
 
 <!-- {{% callout note %}}

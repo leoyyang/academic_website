@@ -78,6 +78,20 @@ projects:
 #   E.g. `slides: "example"` references `content/slides/example/index.md`.
 #   Otherwise, set `slides: ""`.
 slides: ""
+
+# Plain-language key points and Q&A, drawn from the abstract (shown on the page and used in FAQ structured data).
+key_points:
+  - "The paper sets a standard for interpretable text features: independent annotators should apply each feature consistently, and the feature should not just restate the label being predicted."
+  - "It introduces LLM-assisted Feature Discovery (LFD), which proposes features from pairs of texts with opposite outcomes, screens them by agreement between different LLMs (Cohen's kappa), and keeps those that add held-out predictive power."
+  - "Across ten text-classification tasks on seven corpora, LFD matches the predictive performance of a strong text-bottleneck baseline, with clearer and less label-entangled features."
+  - "In audits with 232 human raters, LFD features achieved higher human-human and human-LLM agreement than baseline concepts, and raters judged them less label-leaking."
+faq:
+  - q: "What problem does the paper address?"
+    a: "Many interpretable text methods give features natural-language names without checking that others can apply those definitions consistently, or that the features are distinct from the target label."
+  - q: "What is LFD?"
+    a: "LLM-assisted Feature Discovery: an iterative method that proposes lexical and semantic features from contrastive, outcome-opposed text pairs, screens candidates by cross-LLM Cohen's kappa, and selects features by their residual held-out predictive gain."
+  - q: "Does interpretability cost predictive accuracy?"
+    a: "Not in these tests. Across ten tasks, LFD matched the predictive performance of a strong text-bottleneck baseline."
 ---
 
 ## Related workshop poster

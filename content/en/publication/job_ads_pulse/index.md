@@ -76,6 +76,23 @@ projects:
 
 # Slides (optional).
 slides: ""
+
+# Plain-language key points and Q&A, drawn from the abstract (shown on the page and used in FAQ structured data).
+key_points:
+  - "From 752.6 million job ads posted on China's five leading recruitment platforms between 2022 and 2026, the study builds two separate catalogs: 20,721 requirements a candidate must meet and 44,479 tasks the hire will do."
+  - "Keeping requirements and tasks apart matters, because rising requirements and changing tasks are different events with different causes."
+  - "Matched back to every ad, the catalogs read the market month by month. Each task also carries a score for how far a language model could absorb it."
+  - "Where the official registry records one accountant occupation, the ads show a staircase: the junior certificate at the bottom of the wage range and the intermediate one at the top."
+  - "Counting occupations suggests the work most exposed to language models is disappearing. Counting tasks suggests far less of it is."
+faq:
+  - q: "Why not define occupations by job title?"
+    a: "The same title can carry different requirements and different work. An accountant at a small trading company keeps the books, while one at a listed firm may need a certified-accountant licence and spends the week on reports for regulators and the board."
+  - q: "What data does the study use?"
+    a: "752.6 million job ads posted on China's five leading recruitment platforms between 2022 and 2026."
+  - q: "What do the measures capture?"
+    a: "What employers advertise. They are not direct observations of hiring, of time spent on tasks, or of firms' adoption of AI."
+  - q: "What does the study say about exposure to language models?"
+    a: "Counting occupations suggests the most exposed work is disappearing, but counting tasks suggests far less of it is. The tasks outlive the jobs that carried them."
 ---
 
 ## What the data measure

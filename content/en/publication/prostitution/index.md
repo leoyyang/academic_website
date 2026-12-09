@@ -78,6 +78,22 @@ projects:
 #   E.g. `slides: "example"` references `content/slides/example/index.md`.
 #   Otherwise, set `slides: ""`.
 slides: ""
+
+# Plain-language key points and Q&A, drawn from the abstract (shown on the page and used in FAQ structured data).
+key_points:
+  - "A 2017 judicial interpretation in China lowered the threshold for prosecuting pimps."
+  - "Using over 110,000 administrative penalties and 3,300 criminal judgments, the paper finds that police then intensified crackdowns in visible venues such as clubhouses, massage parlors and karaoke bars."
+  - "The shift was driven by police incentives to meet criminal investigation quotas, made easier by the eased criteria for gathering evidence against pimps."
+  - "In the long run, the crackdowns pushed prostitution underground."
+faq:
+  - q: "What legal change does the paper study?"
+    a: "A 2017 judicial interpretation in China that lowered the threshold for prosecuting pimps."
+  - q: "How did policing change?"
+    a: "Police intensified crackdowns in visible venues such as clubhouses, massage parlors and karaoke bars."
+  - q: "Why did enforcement shift that way?"
+    a: "Police had incentives to meet criminal investigation quotas. The eased criteria for accumulating evidence against pimps made those quotas easier to meet, and the effect fell hardest on prostitution in visible venues."
+  - q: "What is the broader lesson?"
+    a: "Police act as de facto policymakers through their enforcement discretion, so grassroots police incentives shape how policies are delivered and what regulation achieves."
 ---
 
 <!-- {{% callout note %}}

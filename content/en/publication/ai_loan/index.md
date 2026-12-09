@@ -86,6 +86,23 @@ projects:
 #   E.g. `slides: "example"` references `content/slides/example/index.md`.
 #   Otherwise, set `slides: ""`.
 slides: ""
+
+# Plain-language key points and Q&A, drawn from the abstract (shown on the page and used in FAQ structured data).
+key_points:
+  - "In judgments about loan default on a peer-to-peer lending platform, GPT-4 and Claude 3 Opus were consistently more accurate than human participants, even without training on Chinese-language data and when the information was unstructured."
+  - "Both the models and the people showed bias, but the structure of their bias differed, mixing elements of taste-based and statistical discrimination."
+  - "The models were more willing to approve loans to women, while setting stricter terms for them, such as smaller loans and higher interest rates."
+  - "Input from GPT-4 made human judgments more accurate, but human input did not improve the accuracy of either the people or the models."
+  - "Participants showed algorithm aversion, which weakened as lending decisions became more complex or higher stakes. Women showed stronger aversion than men, though the gap narrowed as complexity and stakes rose."
+faq:
+  - q: "What did the study test?"
+    a: "Whether large language models can judge default risk in peer-to-peer lending, what biases they show, and how people and models perform and trust each other when they decide together. The experiments involved GPT-4, Claude 3 Opus and 1,095 human participants across 12 task sets."
+  - q: "Were the language models more accurate than people?"
+    a: "Yes. In these experiments both models consistently outperformed the human participants in judgment accuracy."
+  - q: "Did the models treat women and men differently?"
+    a: "Yes. The models tended to lower the threshold for approving loans to women, while imposing stricter loan terms on them, such as reduced lending amounts and higher interest rates."
+  - q: "Does working with AI help human decision-makers?"
+    a: "Input from GPT-4 improved human accuracy. Adding human input did not improve the performance of either the people or the models."
 ---
 
 <!-- {{% callout note %}}

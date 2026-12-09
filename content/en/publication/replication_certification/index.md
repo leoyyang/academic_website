@@ -23,6 +23,22 @@ links:
     url: "https://certify.iq.harvard.edu/"
 url_pdf: "https://arxiv.org/pdf/2611.09214"
 url_project: "https://certify.iq.harvard.edu/"
+
+# Plain-language key points and Q&A, drawn from the abstract (shown on the page and used in FAQ structured data).
+key_points:
+  - "A replication certificate is a cryptographically signed record of the deposited files and the output logged when the analysis ran."
+  - "Anyone can check it in seconds. No one, including the archive, can backdate it, and no one can fake it without risking detection."
+  - "The author reruns the analysis once under a random seed that the archive computes from the deposit's hash and a blockchain block. The archive signs, timestamps and stores the record, confidential data included, without rerunning anything."
+  - "A journal only checks a website for the certificate, and anyone can check or replay any step decades later."
+faq:
+  - q: "What is a replication certificate?"
+    a: "A cryptographically signed record that links a specific set of deposited files to the output recorded during a run, so readers can check that record without rerunning the full analysis."
+  - q: "What does the certificate not show?"
+    a: "It does not establish that the research design is valid or that the scientific conclusions follow."
+  - q: "What does a journal have to do?"
+    a: "Check a website for the certificate. The journal no longer needs to rerun the analysis itself."
+  - q: "Can I use it now?"
+    a: "Certify, the software that implements certification, is available in public beta at certify.iq.harvard.edu."
 ---
 
 [Read the paper (PDF)](https://arxiv.org/pdf/2611.09214) · [BibTeX citation](cite.bib)

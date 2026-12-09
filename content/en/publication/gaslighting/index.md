@@ -75,6 +75,20 @@ projects:
 #   E.g. `slides: "example"` references `content/slides/example/index.md`.
 #   Otherwise, set `slides: ""`.
 slides: ""
+
+# Plain-language key points and Q&A, drawn from the abstract (shown on the page and used in FAQ structured data).
+key_points:
+  - "The paper studies how government-affiliated accounts on Sina Weibo combine propaganda posts with censorship of the comments under them."
+  - "It brings together two strategies that earlier research mostly studied separately: censorship and propaganda."
+  - "It uses a high-frequency dataset and two survey experiments."
+  - "It asks when these accounts moderate comments, how moderation changes the remaining comments and user engagement, and how it shifts people's beliefs about what others think."
+faq:
+  - q: "What does comment moderation mean here?"
+    a: "Government-affiliated accounts on Weibo censoring undesirable comments under their own posts, alongside the propaganda content they publish."
+  - q: "What questions does the paper ask?"
+    a: "Why and when these accounts moderate their comment sections; what causal effect comment censorship has on the remaining content and on user engagement; and how moderation influences public opinion by altering second-order beliefs, that is, beliefs about what other people think."
+  - q: "What evidence does it use?"
+    a: "A unique high-frequency dataset and two survey experiments."
 ---
 
 <!-- {{% callout note %}}

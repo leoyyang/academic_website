@@ -150,6 +150,13 @@ html[lang="en-us"], html[lang^="zh"] {
   .paper-takeaway p:last-child { font-size: 17px; margin: 0; }
   .full-abstract h2 { font-size: 25px; margin-bottom: 20px; }
   .full-abstract > div { font-size: 18px; line-height: 1.8; }
+  .paper-explainer, .paper-faq { margin: 40px 0; }
+  .paper-explainer h2, .paper-faq h2 { font-size: 25px; margin-bottom: 18px; }
+  .paper-explainer ul { padding-left: 1.2em; margin: 0; }
+  .paper-explainer li { font-size: 17px; line-height: 1.75; margin-bottom: 10px; }
+  .paper-faq .faq-item { padding: 16px 0; border-top: 1px solid var(--line); }
+  .paper-faq h3 { font-size: 18px; margin: 0 0 8px; }
+  .paper-faq p { font-size: 17px; line-height: 1.75; margin: 0; }
   .related-resource { display: flex; flex-wrap: wrap; gap: 10px 24px; padding: 22px 0; margin: 24px 0; border-block: 1px solid var(--line); font-size: 15px; }
   .related-resource span { color: var(--muted); }
   .audio-summary { border-block: 1px solid var(--line); margin: 24px 0; }

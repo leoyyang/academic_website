@@ -28,6 +28,7 @@ Chinese version of this site: {{ "/zh/" | absURL }}
 {{- end }}
 
 Full list: {{ "/publication/" | absURL }}
+Abstracts, key points and Q&A for every paper: {{ "llms-full.txt" | absURL }}
 
 ## Software and data
 {{ with site.GetPage "/home" }}{{ range .Resources.ByType "page" }}{{ if eq .Params.widget "research-tools" }}{{ range .Params.tools }}

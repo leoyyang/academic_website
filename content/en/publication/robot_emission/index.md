@@ -1,5 +1,5 @@
 ---
-title: "Robot Adoption and Corporate Pollution Emissions: Evidence from China"
+title: "Robot adoption and corporate pollution emissions: Evidence from China"
 
 # Authors
 # If you created a profile for a user (e.g. the default `admin` user), write the username (folder name) here 
@@ -8,14 +8,15 @@ authors:
 - Rui Xu
 - Hao Zhang
 - Minghui Han
-- Leo Yang
+- Leo Yang Yang
 
 # Author notes (optional)
 author_notes:
 # - "Equal contribution"
 - ""
 
-date: "2024-12-20T00:00:00Z"
+# Issue month: April 2025. The first of the month is used for sorting only.
+date: "2025-04-01T00:00:00Z"
 doi: "10.1016/j.pacfin.2024.102647"
 
 # Schedule page publish date (NOT publication's date).
@@ -43,7 +44,7 @@ featured: true
 
 # Custom links (uncomment lines below)
 links:
-- name: "Post-Print"
+- name: "Publisher version"
   url: "https://doi.org/10.1016/j.pacfin.2024.102647"
   icon_pack: "fas"
   icon: "external-link-alt"

@@ -1,0 +1,34 @@
+{{/* Person structured data for the homepage. Every value comes from the
+     author page (content/<lang>/authors/Leo Yang/_index.md) or from
+     site.Params.seo_person in params.yaml, so the facts stay in one place. */}}
+{{ $author := site.GetPage "authors/Leo Yang" }}
+{{ $p := site.Params.seo_person }}
+{{ with $author }}
+{{ $id := printf "%s#person" ("/" | absURL) }}
+{{ $data := dict "@context" "https://schema.org" "@type" "Person" "@id" $id "name" .Title "url" ("/" | absLangURL) }}
+{{ with $p.alternate_names }}{{ $data = merge $data (dict "alternateName" .) }}{{ end }}
+{{ with .Params.role }}{{ $data = merge $data (dict "jobTitle" .) }}{{ end }}
+{{ with .Params.bio }}{{ $data = merge $data (dict "description" .) }}{{ end }}
+{{ with $p.email }}{{ $data = merge $data (dict "email" (printf "mailto:%s" .)) }}{{ end }}
+{{ with .Resources.GetMatch "avatar*" }}{{ $data = merge $data (dict "image" (.Fill "400x400 Center").Permalink) }}{{ end }}
+{{ with $p.works_for }}
+  {{ $org := dict "@type" "CollegeOrUniversity" "name" .name }}
+  {{ with .url }}{{ $org = merge $org (dict "url" .) }}{{ end }}
+  {{ with .department }}{{ $org = merge $org (dict "department" (dict "@type" "Organization" "name" .)) }}{{ end }}
+  {{ $data = merge $data (dict "worksFor" $org) }}
+{{ end }}
+{{ with $p.affiliations }}
+  {{ $aff := slice }}
+  {{ range . }}{{ $aff = $aff | append (dict "@type" "Organization" "name" .name "url" .url) }}{{ end }}
+  {{ $data = merge $data (dict "affiliation" $aff) }}
+{{ end }}
+{{ with .Params.education.courses }}
+  {{ $schools := slice }}
+  {{ range . }}{{ $schools = $schools | append (dict "@type" "CollegeOrUniversity" "name" .institution) }}{{ end }}
+  {{ $data = merge $data (dict "alumniOf" $schools) }}
+{{ end }}
+{{ with .Params.interests }}{{ $data = merge $data (dict "knowsAbout" .) }}{{ end }}
+{{ with $p.same_as }}{{ $data = merge $data (dict "sameAs" .) }}{{ end }}
+<script type="application/ld+json">{{ $data | jsonify | safeJS }}</script>
+<script type="application/ld+json">{{ dict "@context" "https://schema.org" "@type" "ProfilePage" "url" $.Permalink "inLanguage" site.LanguageCode "mainEntity" (dict "@id" $id) | jsonify | safeJS }}</script>
+{{ end }}

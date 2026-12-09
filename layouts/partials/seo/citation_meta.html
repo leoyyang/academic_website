@@ -1,0 +1,11 @@
+{{/* Highwire Press tags that Google Scholar and reference managers read on
+     publication pages. Values come only from the page's own front matter. */}}
+{{ $owner := "" }}{{ with site.GetPage "authors/Leo Yang" }}{{ $owner = .Title }}{{ end }}
+<meta name="citation_title" content="{{ .Title }}">
+{{ range .Params.authors }}<meta name="citation_author" content="{{ if or (eq . "admin") (eq . "Leo Yang") }}{{ $owner }}{{ else }}{{ . }}{{ end }}">
+{{ end }}
+{{ if not .Date.IsZero }}<meta name="citation_publication_date" content="{{ .Date.Format "2006/01/02" }}">{{ end }}
+{{ with .Params.publication }}{{ $venue := plainify . }}{{ if not (in (lower $venue) "working paper") }}{{ if not (in (lower $venue) "work in progress") }}{{ if not (in (lower $venue) "preprint") }}<meta name="citation_journal_title" content="{{ $venue }}">{{ end }}{{ end }}{{ end }}{{ end }}
+{{ with .Params.doi }}<meta name="citation_doi" content="{{ . }}">{{ end }}
+{{ with .Params.url_pdf }}<meta name="citation_pdf_url" content="{{ . | absURL }}">{{ end }}
+<meta name="citation_abstract_html_url" content="{{ .Permalink }}">

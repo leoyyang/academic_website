@@ -165,3 +165,30 @@ icon:
 extensions:
   academicons:
     enable: true
+
+############################
+## STRUCTURED DATA (homepage Person entity)
+############################
+# Read by layouts/partials/seo/person.html. Name, role, bio, education and
+# interests come from content/<lang>/authors/Leo Yang/_index.md.
+# sameAs lists only profiles this site already links or that describe Leo:
+# keep it to pages about Leo, and add an ORCID iD here if one exists.
+seo_person:
+  alternate_names: ['Leo Yang', 'Yang (Leo) Yang', '杨阳', '楊陽']
+  email: leoyang@hkbu.edu.hk
+  works_for:
+    name: Hong Kong Baptist University
+    department: Department of Accountancy, Economics and Finance, School of Business
+    url: https://aef.hkbu.edu.hk/
+  affiliations:
+    - name: Stanford Center on China's Economy and Institutions (SCCEI)
+      url: https://sccei.fsi.stanford.edu/
+    - name: UC Institute on Global Conflict and Cooperation (IGCC)
+      url: https://ucigcc.org/
+  same_as:
+    - https://scholar.google.com/citations?user=9TNC8YkAAAAJ
+    - https://github.com/leoyyang
+    - https://www.linkedin.com/in/leoyyang/
+    - https://scholars.hkbu.edu.hk/en/persons/yang-leo-yang/
+    - https://sccei.fsi.stanford.edu/people/leo-yang
+    - https://www.ucigcc.org/people/leo-yang

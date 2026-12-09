@@ -4,7 +4,7 @@
 # This file is formatted using YAML syntax - learn more at https://learnxinyminutes.com/docs/yaml/
 
 title: Leo Y. Yang # Website name
-baseurl: 'https://leoyang.org/' # Website URL
+baseurl: 'https://leoyang.ai/' # Website URL
 copyright: '© {year} Leo Y. Yang' # Footer text, e.g. '© {year} Me'
 
 ############################

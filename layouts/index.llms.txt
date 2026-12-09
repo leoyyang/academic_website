@@ -1,0 +1,41 @@
+{{- /* /llms.txt: a plain-text summary of this site for AI assistants and
+       answer engines (llmstxt.org). Built from the same author page,
+       publications and tools the homepage shows, so it stays current. */ -}}
+{{- $a := site.GetPage "authors/Leo Yang" -}}
+{{- $p := site.Params.seo_person -}}
+{{- if eq site.Language.Lang "zh" -}}
+# {{ $a.Title }}（Leo Y. Yang）
+
+> {{ $a.Params.bio }}
+
+- 英文主页（内容更全）：{{ "/" | absURL }}
+- 中文主页：{{ "/" | absLangURL }}
+- 邮箱：{{ $p.email }}
+{{- else -}}
+# {{ $a.Title }}
+
+> {{ $a.Params.bio }}. {{ with $a.Params.interests }}Research areas: {{ delimit . ", " }}.{{ end }}
+
+Leo Y. Yang (杨阳) is a {{ $a.Params.role }} in the {{ $p.works_for.department }}, {{ $p.works_for.name }}. {{ range $a.Params.education.courses }}{{ if in .course "Ph.D." }}{{ .course }}, {{ .institution }} ({{ .year }}). {{ end }}{{ end }}Faculty affiliate of {{ range $i, $x := $p.affiliations }}{{ if $i }} and {{ end }}{{ $x.name }}{{ end }}.
+
+Contact: {{ $p.email }}
+CV: {{ "uploads/leo_yang_cv_20261114.pdf" | absURL }}
+Chinese version of this site: {{ "/zh/" | absURL }}
+
+## Research
+{{ range (where (where site.RegularPages "Type" "publication") "Params.featured" true).ByDate.Reverse }}
+- [{{ .Title }}]({{ .Permalink }}): {{ delimit (apply .Params.authors "replace" "." "admin" $a.Title) ", " }}. {{ with .Params.publication }}{{ plainify . }}{{ else }}Working paper{{ end }}, {{ .Date.Format "2006" }}. {{ with .Params.summary }}{{ plainify . }}{{ end }}
+{{- end }}
+
+Full list: {{ "/publication/" | absURL }}
+
+## Software and data
+{{ with site.GetPage "/home" }}{{ range .Resources.ByType "page" }}{{ if eq .Params.widget "research-tools" }}{{ range .Params.tools }}
+- [{{ .name }}]({{ (index .links 0).url | absURL }}): {{ .desc }}
+{{- end }}{{ end }}{{ end }}{{ end }}
+
+## Profiles
+{{ range $p.same_as }}
+- {{ . }}
+{{- end }}
+{{- end }}

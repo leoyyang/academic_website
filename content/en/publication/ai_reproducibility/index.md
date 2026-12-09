@@ -1,12 +1,12 @@
 ---
-title: "Scaling Reproducibility: An AI-Assisted Workflow for Large-Scale Reanalysis"
+title: "Scaling Reproducibility: An AI-Assisted Workflow for Large-Scale Replication and Reanalysis"
 
 # Authors
 # If you created a profile for a user (e.g. the default `admin` user), write the username (folder name) here 
 # and it will be replaced with their full name and linked to their profile.
 authors:
 - Yiqing Xu
-- Leo Yang
+- Leo Yang Yang
 
 # Author notes (optional)
 author_notes:
@@ -14,7 +14,7 @@ author_notes:
 - ""
 
 date: "2026-02-17T00:00:00Z"
-doi: ""
+doi: "10.48550/arXiv.2602.16733"
 
 # Schedule page publish date (NOT publication's date).
 publishDate: "2026-02-17T00:00:00Z"
@@ -26,13 +26,13 @@ publishDate: "2026-02-17T00:00:00Z"
 publication_types: ["3"]
 
 # Publication name and optional abbreviated publication name.
-# publication: Working Paper
+publication: "Preprint · arXiv:2602.16733v3"
 # publication_short: Working Paper
 
-abstract: Computational reproducibility is central to scientific credibility, yet verifying published results at scale remains costly. We develop an AI-assisted workflow for automated full-paper replication---retrieving materials, reconstructing environments, executing code, and matching outputs to point estimates reported in regression tables. We define a universe of all empirical and quantitative papers from the three top political science journals (2010--2025) and measure stated data availability using automated extraction. For a stratified sample of 384 studies, we apply the workflow to conduct full-paper replication, totaling 3,382 empirical models. We find that journal verification requirements, combined with data archiving mandates, drive reproducibility, the full-paper reproducibility rate rises from 29.6% before DA-RT adoption to 79.8% after, and conditional on accessible replication packages, 94.4% of papers are fully reproducible (237/251). As a secondary application, we apply standardized IV diagnostics to 92 studies (215 specifications), illustrating how automated execution enables systematic reanalysis across heterogeneous empirical settings.
+abstract: "ReproAI retrieves replication materials, reconstructs software environments, runs the original code, and compares the resulting regression point estimates with those in the paper. In a stratified sample of 384 studies from three political science journals, 254 had accessible data and executable code. In 193 of those 254 studies (76.0%), every assessed main-text regression coefficient matched at the precision shown in the paper. The check does not cover all research outputs or establish that the scientific conclusions are correct. These results refer to the June 2026 preprint (v3)."
 
 # Summary. An optional shortened abstract.
-summary: We develop an AI-assisted workflow for checking computational reproducibility at scale. Reanalysis of 384 political science studies shows that verification and archiving requirements are associated with substantially higher reproducibility; 94.4% of studies with accessible replication packages are fully reproducible.
+summary: "In the June 2026 preprint, ReproAI matched every assessed main-text regression coefficient in 193 of 254 studies (76.0%) with accessible data and executable code, out of 384 studies sampled."
 
 tags: ["GenAI"]
 
@@ -44,15 +44,11 @@ featured: true
 
 # Custom links (uncomment lines below)
 links:
-- name: "Pre-Print"
-  url: "/publication/ai_reproducibility/AI_reproducibility.pdf"
-  icon_pack: "fas"
-  icon: "file-pdf"
-- name: "arXiv"
-  url: "https://arxiv.org/abs/2602.16733"
+- name: "arXiv (June 2026, v3)"
+  url: "https://arxiv.org/abs/2602.16733v3"
   icon_pack: "ai"
   icon: "arxiv"
-- name: "OSF"
+- name: "Earlier preprint (OSF)"
   url: "https://osf.io/preprints/socarxiv/ru5fa_v1"
   icon_pack: "ai"
   icon: "arxiv"

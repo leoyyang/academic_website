@@ -70,7 +70,7 @@ tools:
 
   - name: Chinese Job Market Tracker
     brief: "Explore recorded job-posting trends across Chinese recruitment platforms."
-    preview_domain: "leoyang.org/job-tracker"
+    preview_domain: "leoyang.ai/job-tracker"
     preview_animation: tracker-detail
     preview_image: tracker-detail.png
     preview_label: Dashboard preview

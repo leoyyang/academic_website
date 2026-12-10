@@ -1,0 +1,17 @@
+{{/* Site-level override of the blox-seo WebSite markup: adds the site name,
+     which Google reads for the site name shown in results. */}}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "name": {{ site.Title }},
+  {{- if site.Params.features.search.provider }}
+  "potentialAction": {
+    "@type": "SearchAction",
+    "target": {{ printf "%s?q={search_term_string}" site.BaseURL }},
+    "query-input": "required name=search_term_string"
+  },
+  {{end -}}
+  "url": {{site.BaseURL}}
+}
+</script>

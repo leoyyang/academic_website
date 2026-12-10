@@ -174,7 +174,7 @@ extensions:
 # sameAs lists only profiles this site already links or that describe Leo:
 # keep it to pages about Leo, and add an ORCID iD here if one exists.
 seo_person:
-  alternate_names: ['Leo Yang', 'Yang (Leo) Yang', '杨阳', '楊陽']
+  alternate_names: ['Leo Yang', 'Leo Yang Yang', 'Yang (Leo) Yang', '杨阳', '楊陽']
   email: leoyang@hkbu.edu.hk
   works_for:
     name: Hong Kong Baptist University

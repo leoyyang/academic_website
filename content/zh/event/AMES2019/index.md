@@ -12,7 +12,7 @@ address:
   postcode: '361005'
   country: China
 
-summary: An example talk using Wowchemy's Markdown slides feature.
+summary: 2019 年在厦门大学举行的亚洲计量经济学会年会（Asian Meeting of the Econometric Society）上报告。
 abstract: "The 2019 Asia Meeting of the Econometric Society (2019 AMES) is open for registration. The meeting will be held on June 14-16, 2019 at Xiamen University, located in the resort-like island city of Xiamen (also called Amoy) in southeast China, with convenient flight connections to most major Asian cities. In addition to contributed and invited sessions, keynote lectures have been arranged."
 
 # Talk start and end times.

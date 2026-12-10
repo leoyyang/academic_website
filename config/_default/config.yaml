@@ -81,3 +81,12 @@ related:
       weight: 70
 security:
   _merge: deep
+
+# Tag, category, author and publication-type listings only repeat titles that
+# are already on the paper and post pages; keep them out of the sitemap
+# (seo_tags.html also marks them noindex).
+cascade:
+  - _target:
+      kind: '{taxonomy,term}'
+    sitemap:
+      disable: true

@@ -12,7 +12,7 @@ address:
   postcode: '94305'
   country: United States
 
-summary: An example talk using Wowchemy's Markdown slides feature.
+summary: 在斯坦福大学 SDSI 数据科学实验室报告信息控制与大规模媒体数据。
 abstract: "Information Control and Manipulation -- More than half of the world's population live under authoritarian rule, where censorship, propaganda, and other forms of information manipulation are deployed to shape attitudes and behaviors at scale. How are autocratic government shaping the flow of information within and outside of their borders? What are the effects of of these information manipulation strategies? We will provide an overview of the datasets we are gathering to shed light on these questions, primarily in the context of China, and provide more detailed information on two collection efforts. The first is a corpus of 791 Chinese newspapers, including central and local newspapers as well as Communist Party and commercial newspapers. The second is the screenomics framework, which aims to gather real-time information about how individual consume media via their smartphones."
 
 # Talk start and end times.

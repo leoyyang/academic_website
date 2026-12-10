@@ -3,13 +3,15 @@ title: "Outside the Magistrate's Shadow: Media Beyond Local Authority and Cadre 
 
 # Authors
 authors:
-- Leo Yang
+- Leo Yang Yang
 
 # Author notes (optional)
 author_notes:
 - "Corresponding Author"
 
+# The date below belongs to the available manuscript, not a journal issue.
 date: "2026-04-19T00:00:00Z"
+citation_date: "2026/04/19"
 doi: ""
 
 # Schedule page publish date (NOT publication's date).

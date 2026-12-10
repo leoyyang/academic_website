@@ -18,8 +18,8 @@ author_notes:
 date: "2025-07-01T00:00:00Z"
 doi: "10.1016/j.jce.2025.07.002"
 
-# Set to true for forthcoming articles
-forthcoming: true
+citation_date: "2025/12"
+forthcoming: false
 
 # Schedule page publish date (NOT publication's date).
 publishDate: "2024-03-14T00:00:00Z"

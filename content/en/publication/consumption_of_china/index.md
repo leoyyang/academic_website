@@ -1,21 +1,22 @@
 ---
-title: "The Consumption of China’s E-Commerce: Evidence from JD’s Festival Sales"
+title: "China's consumer spending e-commerce: facts and evidence from JD's festival online sales"
 
 # Authors
 # If you created a profile for a user (e.g. the default `admin` user), write the username (folder name) here 
 # and it will be replaced with their full name and linked to their profile.
 authors:
 - Wei Tian
+- Yang Yang
 - Miaojie Yu
-- Leo Yang
 
 # Author notes (optional)
 author_notes:
 # - "Equal contribution"
 - ""
 
-date: "2018-10-01T00:00:00Z"
-doi: ""
+date: "2019-08-12T00:00:00Z"
+citation_date: "2019/08/12"
+doi: "10.1016/B978-0-12-813524-2.00009-3"
 
 # Schedule page publish date (NOT publication's date).
 publishDate: "2018-10-01T00:00:00Z"
@@ -27,7 +28,7 @@ publishDate: "2018-10-01T00:00:00Z"
 publication_types: ["6"]
 
 # Publication name and optional abbreviated publication name.
-publication: Mandel and Haughwout - Handbook of U.S. Consumer Economics
+publication: Handbook of US Consumer Economics
 publication_short: ""
 
 abstract: We have systematically explored the patterns, trends, and main characteristics of China's e-commerce by relying on data on JingDong's online sales. One of the most interesting findings is that China's online consumer spending is positively correlated with regional income. In addition, people's online consumer spending behavior exhibits regional heterogeneity and age cohort heterogeneity. People in the east region exhibit the strongest online consumer spending capacity. Finally, the most popular products sold online at JD are cell phones, followed by food and beverages, makeup and cosmetics, digital products, and lifestyle and travel goods.
@@ -41,11 +42,11 @@ tags: ["Labor"]
 featured: false
 
 # Custom links (uncomment lines below)
-# links:
-# - name: Custom Link
-#   url: http://example.org
+links:
+- name: Publisher
+  url: https://doi.org/10.1016/B978-0-12-813524-2.00009-3
 
-url_pdf: 'https://www.sciencedirect.com/science/article/pii/B9780128135242000093'
+url_pdf: ''
 url_code: ''
 url_dataset: ''
 url_poster: ''
@@ -91,12 +92,3 @@ faq:
     a: "Cell phones, followed by food and beverages, makeup and cosmetics, digital products, and lifestyle and travel goods."
 ---
 
-<!-- {{% callout note %}}
-Click the *Cite* button above to demo the feature to enable visitors to import publication metadata into their reference management software.
-{{% /callout %}}
-
-{{% callout note %}}
-Create your slides in Markdown - click the *Slides* button to check out the example.
-{{% /callout %}}
-
-Supplementary notes can be added here, including [code, math, and images](https://wowchemy.com/docs/writing-markdown-latex/). -->

@@ -1,26 +1,9 @@
-areas:
-- id: pe
-  en: Political Economy
-  zh: 政治经济学
-  question_en: How do information and institutions shape social outcomes?
-  question_zh: 信息与制度如何塑造社会结果？
-- id: css
-  en: Computational Social Science
-  zh: 计算社会科学
-  question_en: How can AI help us study social questions?
-  question_zh: 如何用 AI 解决社会科学研究中的实际问题？
-- id: meta
-  en: Metascience
-  zh: 元科学
-  question_en: How can we make scientific evidence more reliable?
-  question_zh: 如何让科学证据更可靠、更便于核查？
+# Paper fields come from publication tags; tools inherit related paper tags where available.
 projects:
 - id: mining_disaster
   kind: paper
   page: publication/mining_disaster
   source_lang: en
-  area: pe
-  also: []
   label_en: Outside the Magistrate’s Shadow
   label_zh: 媒体监督与官员晋升
   description_zh: 研究地方权力范围之外的媒体报道与官员职业发展的关系。
@@ -28,8 +11,6 @@ projects:
   kind: paper
   page: publication/media_factions
   source_lang: en
-  area: pe
-  also: []
   label_en: Media & elite competition
   label_zh: 媒体报道与精英竞争
   description_zh: 研究政治精英之间的竞争如何影响地方媒体的腐败报道。
@@ -37,9 +18,6 @@ projects:
   kind: paper
   page: publication/building_wall
   source_lang: en
-  area: pe
-  also:
-  - css
   label_en: Identity disclosure & participation
   label_zh: 身份披露与公共参与
   description_zh: 研究微博位置标签如何改变跨地区互动与公共参与。
@@ -47,9 +25,6 @@ projects:
   kind: paper
   page: publication/gaslighting
   source_lang: en
-  area: pe
-  also:
-  - css
   label_en: Comment moderation
   label_zh: 评论管理与舆论
   description_zh: 结合高频数据和调查实验，研究评论管理、互动与公众认知。
@@ -57,8 +32,6 @@ projects:
   kind: paper
   page: publication/prostitution
   source_lang: en
-  area: pe
-  also: []
   label_en: Police discretion
   label_zh: 执法裁量与法律变化
   description_zh: 研究法律变化如何通过执法裁量影响不同场所的执法行为。
@@ -66,8 +39,6 @@ projects:
   kind: paper
   page: publication/biting_hand
   source_lang: en
-  area: pe
-  also: []
   label_en: Private tutoring ban
   label_zh: 教培禁令的经济影响
   description_zh: 研究教培禁令对招聘、企业进入退出及相关行业的影响。
@@ -75,8 +46,6 @@ projects:
   kind: paper
   page: publication/robot_emission
   source_lang: en
-  area: pe
-  also: []
   label_en: Robots & pollution
   label_zh: 机器人应用与污染排放
   description_zh: 研究工业机器人应用与企业减排的关系及其机制。
@@ -84,30 +53,23 @@ projects:
   kind: paper
   page: publication/gender_identity
   source_lang: zh
-  area: pe
-  also: []
   label_en: Gender identity & labor supply
   label_zh: 性别认同与劳动供给
   description_zh: 研究性别身份认同对女性劳动供给和家庭收入结构的影响。
-  description_en: How gender identity shapes women’s labor supply and household income,
-    with differences by education and urban or rural residence.
+  description_en: How gender identity shapes women’s labor supply and household income, with differences
+    by education and urban or rural residence.
 - id: pollution_reduction
   kind: paper
   page: publication/pollution_reduction
   source_lang: zh
-  area: pe
-  also: []
   label_en: Pollution fees & emissions
   label_zh: 排污费改革与减排
   description_zh: 研究二氧化硫排污费征收标准改革的减排效果。
-  description_en: An evaluation of whether reforms to sulfur dioxide discharge fees
-    reduced emissions.
+  description_en: An evaluation of whether reforms to sulfur dioxide discharge fees reduced emissions.
 - id: interpretable_text
   kind: paper
   page: publication/interpretable_text
   source_lang: en
-  area: css
-  also: []
   label_en: LFD · Interpretable text features
   label_zh: LFD · 可解释文本特征
   description_zh: 通过独立标注的一致性检验与标签解耦，发现可以解释和检验的文本特征。
@@ -115,9 +77,6 @@ projects:
   kind: paper
   page: publication/job_ads_pulse
   source_lang: en
-  area: css
-  also:
-  - pe
   label_en: The Pulse Beneath the Job Title
   label_zh: 职位名称之下的劳动力市场
   description_zh: 从招聘文本中区分任职要求与工作任务，观察职业内部的变化。
@@ -125,9 +84,6 @@ projects:
   kind: paper
   page: publication/ai_loan
   source_lang: en
-  area: css
-  also:
-  - pe
   label_en: AI screening, bias & trust
   label_zh: AI 筛选、偏差与信任
   description_zh: 通过信贷实验研究人类与大模型的决策准确性、偏差及协作。
@@ -135,9 +91,6 @@ projects:
   kind: paper
   page: publication/ai_reproducibility
   source_lang: en
-  area: meta
-  also:
-  - css
   label_en: Scaling Reproducibility
   label_zh: AI 辅助复现与再分析
   description_zh: 运用 AI 辅助流程重建计算环境、运行原始代码并核对论文结果。
@@ -145,50 +98,39 @@ projects:
   kind: paper
   page: publication/replication_certification
   source_lang: en
-  area: meta
-  also: []
   label_en: Replication Certification
   label_zh: 发表时的复现认证
   description_zh: 用签名和时间戳保存可核查的计算记录，连接存档材料与实际运行。
 - id: gazetteer
   kind: tool
-  area: css
-  also:
-  - pe
   label_en: China Gazetteer
   label_zh: 中国地方志数据库
   url: https://cngazetteer.com/
-  description_en: A searchable full-text database for turning historical records into
-    research data.
+  description_en: A searchable full-text database for turning historical records into research data.
   description_zh: 通过全文检索与结构化数据提取，将历史记录转化为研究资料。
+  tags:
+  - GenAI
 - id: tracker
   kind: tool
-  area: css
-  also:
-  - pe
   label_en: Chinese Job Market Tracker
   label_zh: 中国招聘市场追踪
   url: /job-tracker/
-  description_en: A public dashboard of recorded job-posting trends across Chinese
-    recruitment platforms.
+  description_en: A public dashboard of recorded job-posting trends across Chinese recruitment platforms.
   description_zh: 公开展示中国主要招聘平台的招聘信息变化。
+  related_paper: publication/job_ads_pulse
 - id: reproai
   kind: tool
-  area: meta
-  also:
-  - css
   label_en: ReproAI
   label_zh: ReproAI
   url: https://reproai.org/
   description_en: An author-facing AI plugin for preparing clearer replication packages.
   description_zh: 帮助作者整理更清晰的复现材料的 AI 插件。
+  related_paper: publication/ai_reproducibility
 - id: certify
   kind: tool
-  area: meta
-  also: []
   label_en: Certify
   label_zh: Certify
   url: https://certify.iq.harvard.edu/
-  description_en: Public-beta software for signed, timestamped records of computational
-    runs.
+  description_en: Public-beta software for signed, timestamped records of computational runs.
   description_zh: 为计算运行生成签名和时间戳记录的软件，目前为公开测试版。
+  related_paper: publication/replication_certification

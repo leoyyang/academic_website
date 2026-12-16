@@ -1,0 +1,7 @@
+{{ if ne .Language.Lang "zh" }}
+<div class="research-filters" role="group" aria-label="Filter research by topic" hidden>
+  <button type="button" data-topic="all" aria-pressed="true">All</button>
+  {{ range partial "research/fields.html" . }}<button type="button" data-topic="{{ .id }}" aria-pressed="false">{{ .label }}</button>{{ end }}
+</div>
+<p class="filter-result" role="status" aria-live="polite" hidden></p>
+{{ end }}

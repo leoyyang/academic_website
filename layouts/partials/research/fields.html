@@ -1,0 +1,8 @@
+{{ $lang := .Language.Lang }}
+{{ $person := .Site.GetPage "authors/Leo Yang" }}
+{{ $fields := slice }}
+{{ range .Site.Data.research_fields }}
+  {{ $label := index $person.Params.interests (index . (printf "interest_index_%s" $lang)) }}
+  {{ $fields = $fields | append (dict "id" .id "label" $label "question" (index . (printf "question_%s" $lang))) }}
+{{ end }}
+{{ return $fields }}

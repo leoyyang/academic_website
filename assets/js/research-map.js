@@ -42,7 +42,7 @@
       var link = root.querySelector(".rm-detail-link");
       link.href = p.url;
       link.textContent = tr(p.kind === "paper" ? "Explore this paper →" : "Open this tool →", p.kind === "paper" ? "查看论文 →" : "打开工具 →");
-      var color = getComputedStyle(root).getPropertyValue("--rm-" + p.area);
+      var color = getComputedStyle(root).getPropertyValue(p.area ? "--rm-" + p.area : "--muted");
       root.querySelector(".rm-detail").style.borderLeftColor = color;
     }
     function activeProject() { return projects.find(function (p) { return p.id === selected; }); }
@@ -53,11 +53,13 @@
       if (!visible.some(function (p) { return p.id === selected; })) selected = visible.length ? visible[0].id : "";
       projects.forEach(function (p) {
         var mark = marks[p.id], eligible = matches(p);
-        mark.setAttribute("data-muted", !eligible);
-        mark.setAttribute("data-selected", p.id === selected);
-        mark.setAttribute("aria-pressed", p.id === selected);
-        mark.setAttribute("tabindex", eligible ? "0" : "-1");
-        mark.setAttribute("aria-disabled", !eligible);
+        if (mark) {
+          mark.setAttribute("data-muted", !eligible);
+          mark.setAttribute("data-selected", p.id === selected);
+          mark.setAttribute("aria-pressed", p.id === selected);
+          mark.setAttribute("tabindex", eligible ? "0" : "-1");
+          mark.setAttribute("aria-disabled", !eligible);
+        }
         var item = directory.querySelector('[data-project="' + p.id + '"]');
         item.hidden = !eligible;
       });
@@ -81,13 +83,20 @@
         : tr("Browse " + visible.length + " matching projects", "浏览符合条件的 " + visible.length + " 个项目");
     }
     var svg = element("svg", { viewBox: "0 0 1000 390", role: "group", "aria-label": tr("Research map. Use Tab to select a project and Enter to show its details.", "研究图谱。按 Tab 选择项目，按回车查看详情。") }, root.querySelector(".rm-canvas"));
-    element("path", { d: "M278 218 C320 247 352 247 397 218", "class": "rm-connection" }, svg);
-    element("path", { d: "M603 218 C645 188 680 188 722 218", "class": "rm-connection" }, svg);
+    areas.forEach(function (a, i) {
+      areas.slice(i + 1).forEach(function (b, offset) {
+        var shared = projects.filter(function (p) { return member(p, a.id) && member(p, b.id); });
+        if (!shared.length) return;
+        var start = positions[i] + 112, end = positions[i + offset + 1] - 112;
+        var path = element("path", { d: "M" + start + " 218 C" + (start + 40) + " 247 " + (end - 40) + " 247 " + end + " 218", "class": "rm-connection", "data-fields": a.id + " " + b.id }, svg);
+        element("title", {}, path).textContent = a.label + " / " + b.label + ": " + shared.map(function (p) { return p.label; }).join("; ");
+      });
+    });
     areas.forEach(function (a, index) {
       var x = positions[index], group = element("g", { "class": "rm-" + a.id }, svg);
       element("circle", { cx: x, cy: 205, r: 112, "class": "rm-area-halo" }, group);
       var heading = element("g", { "class": "rm-area-label", role: "button", tabindex: "0", "data-svg-area": a.id, "aria-label": a.label, "aria-pressed": "false" }, group);
-      var titleLines = !zh && a.id === "css" ? ["Computational", "Social Science"] : [a.label];
+      var titleLines = splitWords(a.label, 24);
       label(heading, x, titleLines.length > 1 ? 40 : 53, titleLines, "rm-area-title");
       label(group, x, 345, splitWords(a.question, 34), "rm-area-question");
       heading.addEventListener("click", function () { chooseField(a.id); });

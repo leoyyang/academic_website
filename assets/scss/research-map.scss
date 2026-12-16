@@ -1,7 +1,7 @@
 /* Homepage-only research map. Colors supplement labels and shape, never replace them. */
 #research-map { padding: 28px 0 38px !important; }
 .research-map {
-  --rm-pe: #a24c37; --rm-css: #216c73; --rm-meta: #725896;
+  --rm-Media: #a24c37; --rm-Labor: #216c73; --rm-GenAI: #725896;
   --rm-node: var(--page, #faf9f6);
   .rm-heading { display: flex; align-items: end; justify-content: space-between; gap: 32px; margin-bottom: 20px; }
   .rm-heading h2 { margin: 0; font-size: 34px; }
@@ -13,7 +13,7 @@
   .rm-reset { border-color: transparent; white-space: nowrap; }
   .rm-canvas { margin-top: 6px; }
   .rm-canvas svg { display: block; width: 100%; height: auto; overflow: visible; }
-  .rm-pe { color: var(--rm-pe); } .rm-css { color: var(--rm-css); } .rm-meta { color: var(--rm-meta); }
+  .rm-Media { color: var(--rm-Media); } .rm-Labor { color: var(--rm-Labor); } .rm-GenAI { color: var(--rm-GenAI); }
   .rm-area-halo { fill: currentColor; opacity: .07; }
   .rm-area-title { fill: currentColor; font-size: 21px; font-weight: 600; }
   .rm-area-question { fill: var(--muted); font-size: 13px; }
@@ -37,7 +37,7 @@
   .rm-count { margin-left: auto; font-size: 12px; color: var(--muted); font-variant-numeric: tabular-nums; }
   .rm-area-dot { display: inline-block; flex: 0 0 8px; width: 8px; height: 8px; border-radius: 50%; background: currentColor; }
   .rm-key { margin: 10px 0 18px; color: var(--muted); font-size: 12px; }
-  .rm-detail { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1.2fr); gap: 30px; padding: 22px 24px; min-height: 186px; background: var(--surface); border-left: 3px solid var(--rm-css); border-radius: 0 6px 6px 0; }
+  .rm-detail { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1.2fr); gap: 30px; padding: 22px 24px; min-height: 186px; background: var(--surface); border-left: 3px solid var(--rm-GenAI); border-radius: 0 6px 6px 0; }
   .rm-detail-kind { margin: 0 0 6px; font-size: 11px; color: var(--muted); letter-spacing: .04em; text-transform: uppercase; }
   .rm-detail h3 { font-size: 21px; line-height: 1.35; margin: 0 0 8px; }
   .rm-detail-venue { font-size: 12px; color: var(--muted); margin: 0; }
@@ -48,6 +48,7 @@
   .rm-directory-grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 28px; margin-top: 12px; }
   .rm-directory-grid h3 { font-size: 17px; display: flex; align-items: center; gap: 8px; }
   .rm-directory-grid section > p { font-size: 13px; color: var(--muted); min-height: 44px; }
+  .rm-additional { grid-column: 1 / -1; }
   .rm-directory ul { list-style: none; padding: 0; margin: 0; }
   .rm-directory li { font-size: 13px; line-height: 1.5; margin-bottom: 3px; }
   .rm-list-number { color: var(--muted); font-size: 11px; font-variant-numeric: tabular-nums; margin-right: 3px; }
@@ -70,4 +71,4 @@
     .rm-key { font-size: 11px; }
   }
 }
-body.dark .research-map { --rm-pe: #e5a08a; --rm-css: #83c8c9; --rm-meta: #c0a6e7; }
+body.dark .research-map { --rm-Media: #e5a08a; --rm-Labor: #83c8c9; --rm-GenAI: #c0a6e7; }

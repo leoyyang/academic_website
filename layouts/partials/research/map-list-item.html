@@ -1,0 +1,2 @@
+{{ $zh := .zh }}
+{{ with .project }}<li data-project="{{ .id }}"><span class="rm-list-number" aria-hidden="true">{{ printf "%02d" .number }}</span> <a href="{{ .url }}">{{ .label }}</a>{{ if eq .kind "tool" }} <span class="rm-tool-label">{{ if $zh }}工具{{ else }}Tool{{ end }}</span>{{ end }}</li>{{ end }}

@@ -1,0 +1,20 @@
+# Match the established publication tags to the author's existing interests.
+# Labels are read from authors/Leo Yang, rather than maintained independently.
+- id: Media
+  tags: [Media]
+  interest_index_en: 0
+  interest_index_zh: 1
+  question_en: How do digital technologies reshape political institutions?
+  question_zh: 数字技术如何重塑政治制度与公共参与？
+- id: Labor
+  tags: [Labor]
+  interest_index_en: 1
+  interest_index_zh: 0
+  question_en: How do technology and institutions reshape work?
+  question_zh: 技术与制度变化如何重塑工作与劳动力市场？
+- id: GenAI
+  tags: [GenAI, Metascience]
+  interest_index_en: 2
+  interest_index_zh: 2
+  question_en: How can AI improve empirical research and its reliability?
+  question_zh: 如何用 AI 改进实证研究及其可靠性？

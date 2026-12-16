@@ -1,0 +1,10 @@
+{{ $fields := slice }}
+{{ range . }}
+  {{ $tag := . }}
+  {{ range site.Data.research_fields }}
+    {{ if and (in .tags $tag) (not (in $fields .id)) }}
+      {{ $fields = $fields | append .id }}
+    {{ end }}
+  {{ end }}
+{{ end }}
+{{ return $fields }}

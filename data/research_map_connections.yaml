@@ -1,0 +1,66 @@
+# Editorial links describe shared research questions/methods, not citations or data reuse.
+# Primary field assignments remain derived from publication tags.
+- from: mining_disaster
+  to: media_factions
+  en: Media reporting and political advancement
+  zh: 媒体报道与官员职业发展
+- from: media_factions
+  to: gaslighting
+  en: Political incentives and information control
+  zh: 政治激励与信息控制
+- from: building_wall
+  to: gaslighting
+  en: Public participation on Weibo
+  zh: 微博上的公共参与
+- from: mining_disaster
+  to: prostitution
+  en: Institutional incentives and policy implementation
+  zh: 制度激励与政策执行
+- from: prostitution
+  to: biting_hand
+  en: Regulatory changes and market responses
+  zh: 监管变化与市场反应
+- from: biting_hand
+  to: robot_emission
+  en: Firms responding to policy and technological change
+  zh: 企业对政策及技术变化的反应
+- from: biting_hand
+  to: job_ads_pulse
+  en: Online job postings as evidence on labor markets
+  zh: 从在线招聘信息观察劳动力市场
+- from: job_ads_pulse
+  to: tracker
+  en: Monitoring Chinese recruitment markets
+  zh: 中国招聘市场的观测
+- from: building_wall
+  to: interpretable_text
+  en: LLM-assisted measurement from text
+  zh: 借助大模型进行文本测量
+- from: job_ads_pulse
+  to: interpretable_text
+  en: Interpretable measurement from unstructured text
+  zh: 从非结构化文本建立可解释的测量
+- from: ai_loan
+  to: interpretable_text
+  en: LLM-based analysis of unstructured information
+  zh: 大模型对非结构化信息的分析
+- from: gazetteer
+  to: interpretable_text
+  en: Turning text into research data
+  zh: 将文本转化为研究数据
+- from: interpretable_text
+  to: ai_reproducibility
+  en: Auditable empirical research
+  zh: 可核查的实证研究
+- from: ai_reproducibility
+  to: reproai
+  en: AI-assisted replication workflows
+  zh: AI 辅助的复现流程
+- from: ai_reproducibility
+  to: replication_certification
+  en: Reliable evidence of computational reproducibility
+  zh: 计算可复现性的可靠证据
+- from: replication_certification
+  to: certify
+  en: Signed and timestamped replication records
+  zh: 带签名与时间戳的复现记录

@@ -1,0 +1,67 @@
+{{ $zh := eq site.Language.Lang "zh" }}
+{{ $lang := cond $zh "zh" "en" }}
+{{ $sites := .wcPage.Sites }}
+{{ $projects := slice }}
+{{ range site.Data.research_map.projects }}
+  {{ $entry := . }}
+  {{ $title := index . (printf "label_%s" $lang) }}
+  {{ $description := index . (printf "description_%s" $lang) }}
+  {{ $url := .url }}
+  {{ $fullTitle := $title }}
+  {{ $venue := cond $zh "研究工具与数据" "Software & data" }}
+  {{ if eq .kind "paper" }}
+    {{ $sourceSite := index (where $sites "Language.Lang" .source_lang) 0 }}
+    {{ $page := $sourceSite.GetPage .page }}
+    {{ if not $page }}{{ errorf "Research map: missing page %s (%s)" .page .source_lang }}{{ end }}
+    {{ $url = $page.RelPermalink }}
+    {{ $fullTitle = $page.Title }}
+    {{ $venue = $page.Params.publication | default (cond $zh "工作论文" "Working paper") }}
+    {{ if not $description }}{{ $description = $page.Params.summary | default $page.Summary | plainify }}{{ end }}
+  {{ end }}
+  {{ $projects = $projects | append (dict "id" .id "number" (add (len $projects) 1) "kind" .kind "area" .area "also" .also "label" $title "title" $fullTitle "description" $description "url" $url "venue" $venue) }}
+{{ end }}
+{{ $areas := slice }}
+{{ range site.Data.research_map.areas }}
+  {{ $areas = $areas | append (dict "id" .id "label" (index . $lang) "question" (index . (printf "question_%s" $lang))) }}
+{{ end }}
+{{ $css := resources.Get "scss/research-map.scss" | toCSS | minify | fingerprint }}
+{{ $js := resources.Get "js/research-map.js" | minify | fingerprint }}
+<link rel="stylesheet" href="{{ $css.RelPermalink }}">
+<div class="research-map" data-research-map data-lang="{{ $lang }}">
+  <div class="rm-heading">
+    <div><p class="eyebrow">{{ if $zh }}研究方向与联系{{ else }}Questions & connections{{ end }}</p><h2>{{ .wcBlock.Title }}</h2></div>
+    <p class="rm-intro">{{ if $zh }}三个相互关联的领域。点选方向或项目，了解它们如何联系。{{ else }}Three connected fields. Select a field or a project to explore the work.{{ end }}</p>
+  </div>
+  <div class="rm-controls" hidden>
+    <div class="rm-filters" role="group" aria-label="{{ if $zh }}按项目类型筛选{{ else }}Filter by project type{{ end }}">
+      <button type="button" data-kind="all" aria-pressed="true">{{ if $zh }}全部{{ else }}All{{ end }}</button>
+      <button type="button" data-kind="paper" aria-pressed="false">{{ if $zh }}论文{{ else }}Papers{{ end }}</button>
+      <button type="button" data-kind="tool" aria-pressed="false">{{ if $zh }}工具与数据{{ else }}Software & data{{ end }}</button>
+    </div>
+    <button type="button" class="rm-reset">{{ if $zh }}重置视图{{ else }}Reset view{{ end }} <span aria-hidden="true">↺</span></button>
+  </div>
+  <div class="rm-visual" hidden>
+    <div class="rm-canvas"></div>
+    <div class="rm-area-list" role="group" aria-label="{{ if $zh }}按研究领域筛选{{ else }}Filter by research field{{ end }}">
+      {{ range $areas }}<button type="button" data-area="{{ .id }}" aria-pressed="false"><span class="rm-area-dot rm-{{ .id }}" aria-hidden="true"></span><span>{{ .label }}</span><span class="rm-count"></span></button>{{ end }}
+    </div>
+    <p class="rm-key">{{ if $zh }}○ 论文　◇ 工具与数据 · 项目可以跨领域；筛选包含相关领域的项目{{ else }}○ Papers　◇ Software & data · Projects can span fields; filters include related work{{ end }}</p>
+    <article class="rm-detail" aria-live="polite" aria-atomic="true">
+      <div><p class="rm-detail-kind"></p><h3 class="rm-detail-title"></h3><p class="rm-detail-venue"></p></div>
+      <div><p class="rm-detail-description"></p><a class="rm-detail-link"></a></div>
+    </article>
+  </div>
+  <details class="rm-directory" open>
+    <summary>{{ if $zh }}浏览全部 {{ len $projects }} 项研究与工具{{ else }}Browse all {{ len $projects }} papers & tools{{ end }}</summary>
+    <div class="rm-directory-grid">
+      {{ range $areas }}
+      {{ $area := . }}
+      <section><h3><span class="rm-area-dot rm-{{ .id }}" aria-hidden="true"></span>{{ .label }}</h3><p>{{ .question }}</p>
+        <ul>{{ range where $projects "area" .id }}<li data-project="{{ .id }}"><span class="rm-list-number" aria-hidden="true">{{ printf "%02d" .number }}</span> <a href="{{ .url }}">{{ .label }}</a>{{ if eq .kind "tool" }} <span class="rm-tool-label">{{ if $zh }}工具{{ else }}Tool{{ end }}</span>{{ end }}</li>{{ end }}</ul>
+      </section>
+      {{ end }}
+    </div>
+  </details>
+  <script type="application/json" class="rm-data">{{ dict "areas" $areas "projects" $projects | jsonify | safeJS }}</script>
+</div>
+<script src="{{ $js.RelPermalink }}" defer></script>

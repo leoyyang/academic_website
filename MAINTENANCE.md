@@ -29,6 +29,8 @@ python3 -m http.server 8765 --bind 127.0.0.1 --directory public
 
 ## Where to edit
 
+- Bilingual homepage research map: data/research_map.yaml, content/{en,zh}/home/research-map.md, layouts/partials/blocks/v1/research-map.html, and the scoped assets/js/research-map.js and assets/scss/research-map.scss. Paper titles, summaries, venues and URLs are read from existing publication pages; the data file provides short labels, Chinese descriptions and editorial field assignments. Each project has one display group and optional additional fields for filtering. These are topic connections, not citation or causal relationships. The current map selects 14 featured papers and four public research tools. Keep an ordinary HTML directory available without JavaScript; mobile uses this directory rather than a reduced-size diagram.
+
 - English homepage sections: `content/en/home/` and `layouts/partials/blocks/v1/research-*.html` / `academic-about.html`.
 - Research entries: `content/en/publication/`. Homepage entries retain `featured: true` and all appear; each original abstract is available in a native disclosure control. `summary` is the short description used in the full archive and on detail pages.
 - Shared English/Chinese styling and interaction: `assets/scss/english.scss`, its `editorial.scss` presentation layer and English-only `polish.scss` refinements, and `assets/js/english.js`.

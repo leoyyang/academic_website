@@ -5,27 +5,27 @@
   // its links, always come from the publication metadata and editorial data.
   // The second pair keeps hit targets apart on narrow screens.
   const positions = {
-    media_factions:             [110, 113,  34, 106],
-    mining_disaster:            [218,  87, 109,  94],
-    gaslighting:                [145, 209,  38, 177],
-    building_wall:              [248, 182, 118, 161],
-    prostitution:               [750,  85, 242,  92],
-    biting_hand:                [857, 101, 319,  99],
-    robot_emission:             [902, 185, 329, 175],
-    job_ads_pulse:              [752, 178, 229, 161],
-    tracker:                    [824, 243, 290, 231],
-    gazetteer:                  [370, 219,  55, 271],
-    interpretable_text:         [469, 147, 139, 240],
-    ai_loan:                    [599, 202, 215, 275],
-    ai_reproducibility:         [483, 253, 142, 320],
-    reproai:                    [403, 294,  61, 369],
-    replication_certification:  [559, 324, 204, 393],
-    certify:                    [640, 269, 287, 331]
+    media_factions:             [ 86,  84,  31,  71],
+    mining_disaster:            [209,  61, 111,  58],
+    gaslighting:                [133, 151,  44, 132],
+    building_wall:              [251, 124, 132, 114],
+    prostitution:               [746,  60, 239,  58],
+    biting_hand:                [867,  76, 315,  66],
+    robot_emission:             [919, 140, 335, 127],
+    job_ads_pulse:              [752, 124, 216, 116],
+    tracker:                    [825, 175, 279, 158],
+    gazetteer:                  [367, 140,  61, 194],
+    interpretable_text:         [470,  93, 140, 174],
+    ai_loan:                    [602, 126, 214, 185],
+    ai_reproducibility:         [479, 159, 118, 232],
+    reproai:                    [365, 201,  45, 260],
+    replication_certification:  [565, 207, 220, 254],
+    certify:                    [656, 177, 308, 221]
   };
   const headings = {
-    Media: [175, 26, 70, 26],
-    Labor: [805, 26, 282, 26],
-    GenAI: [487, 384, 183, 458]
+    Media: [126, 23,  59,  18],
+    Labor: [864, 23, 301,  18],
+    GenAI: [466, 225, 167, 301]
   };
   const nameSpace = 'http://www.w3.org/2000/svg';
   const clamp = (x, lo, hi) => Math.min(hi, Math.max(lo, x));
@@ -160,7 +160,7 @@
     function layout() {
       compact = root.clientWidth < 660;
       width = compact ? 360 : 1000;
-      height = compact ? 490 : 405;
+      height = compact ? 322 : 248;
       root.classList.toggle('rm-mobile', compact);
       svg.setAttribute('viewBox', '0 0 ' + width + ' ' + height);
       const scale = canvas.clientWidth / width;
@@ -186,34 +186,11 @@
       previousKey = '';
       refresh();
     }
-    // A family of arches leaves the middle of the drawing open. Every
-    // visible curve starts and ends at the actual projects, even during drag.
-    // Control offsets for the longer spans, relative to the two endpoints.
-    // Route them clear of the intervening nodes in each layout.
-    const routes = {
-      'media_factions/prostitution':   [[117,-146,-159,-96], [36,-75,-54,-62]],
-      'mining_disaster/gazetteer':      [[69,40,-53,-17],     [-40,38,-5,-43]],
-      'biting_hand/tracker':           [[-19,47,16,-57],     [-22,37,-18,-39]],
-      'mining_disaster/prostitution':  [[142,-82,-148,-72],  [32,-51,-28,-46]],
-      'building_wall/prostitution':    [[112,-122,-168,-46], [32,-77,-43,-20]],
-      'building_wall/biting_hand':     [[142,-111,-166,-114], [50,-76,-49,-99]],
-      'building_wall/ai_loan':         [[123,5,-114,-20],     [35,45,-21,-56]],
-      'media_factions/gazetteer':      [[21,88,-85,19],       [-36,56,-36,-42]],
-      'gaslighting/ai_loan':           [[120,165,-64,-55],     [27,109,-47,51]],
-      'job_ads_pulse/gazetteer':       [[-105,-108,85,-164],  [-67,2,34,-79]],
-      'robot_emission/ai_loan':        [[-43,158,95,90],      [-1,94,54,3]]
-    };
+    // Endpoints follow the nodes during hover and drag.
     function curve(e) {
       const x=e.a.x.value, y=e.a.y.value, u=e.b.x.value, v=e.b.y.value;
       const dx=u-x, dy=v-y;
       const start = 'M'+x+','+y, end = ' '+u+','+v;
-      const forward = routes[e.a.p.id+'/'+e.b.p.id];
-      const reverse = routes[e.b.p.id+'/'+e.a.p.id];
-      if (forward || reverse) {
-        const points = (forward || reverse)[compact ? 1 : 0];
-        const [a,b,c,d] = forward ? points : points.slice(2).concat(points.slice(0,2));
-        return start+' C'+(x+a)+','+(y+b)+' '+(u+c)+','+(v+d)+end;
-      }
       const bend = (dx > 0 ? 1 : -1) * (dy > 0 ? 1 : -1) * (e.cross ? .19 : .095);
       return start+' Q'+((x+u)/2 - bend*dy)+','+((y+v)/2 + bend*dx)+end;
     }
@@ -342,10 +319,8 @@
       });
       edges.forEach(e => {
         const strong = pair ? e === pair : n ? incident(e,n) : !!field && (highlighted.has(e.a) || highlighted.has(e.b));
-        const local = !!n && highlighted.has(e.a) && highlighted.has(e.b);
         e.path.style.color = strong ? 'var(--rm-'+field+')' : '';
-        e.path.classList.toggle('is-dim', !!field && !strong && !local);
-        e.path.classList.toggle('is-local', local && !strong);
+        e.path.classList.toggle('is-dim', !!field && !strong);
         e.path.classList.toggle('is-active', strong);
       });
       $('.rm-help').hidden = !!field;
@@ -368,6 +343,7 @@
         link.href = p.url;
         link.textContent = p.title + ' ↗';
         $('.rm-description').textContent = p.description;
+        $('.rm-related').hidden = selected.links.size === 0;
         const list = $('.rm-related ul');
         list.replaceChildren();
         const neighbors = [...selected.links.keys()].sort((a,b) =>

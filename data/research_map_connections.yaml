@@ -1,66 +1,135 @@
-# Editorial links describe shared research questions/methods, not citations or data reuse.
-# Primary field assignments remain derived from publication tags.
+# Each undirected link is an editorial comparison of the two named projects.
+# It does not imply a citation, use of a tool, or shared data.
 - from: mining_disaster
   to: media_factions
-  en: Media reporting and political advancement
-  zh: 媒体报道与官员职业发展
+  en: How newspaper coverage affects officials’ promotion prospects
+  zh: 报纸报道与官员晋升前景
 - from: media_factions
   to: gaslighting
-  en: Political incentives and information control
-  zh: 政治激励与信息控制
+  en: Which criticism appears in local newspapers and on government accounts?
+  zh: 地方媒体与政务账号如何选择公开哪些批评？
 - from: building_wall
   to: gaslighting
-  en: Public participation on Weibo
-  zh: 微博上的公共参与
+  en: How location labels and comment moderation change participation on Weibo
+  zh: 位置标签和评论管理如何改变微博参与？
 - from: mining_disaster
-  to: prostitution
-  en: Institutional incentives and policy implementation
-  zh: 制度激励与政策执行
+  to: gaslighting
+  en: What becomes visible when authorities influence news and comments?
+  zh: 地方政府影响新闻报道和评论时，公众能看到哪些信息？
+- from: mining_disaster
+  to: building_wall
+  en: What changes when news and criticism cross provincial borders?
+  zh: 当报道和批评跨越省界，谁会作出回应？
+
 - from: prostitution
   to: biting_hand
-  en: Regulatory changes and market responses
-  zh: 监管变化与市场反应
+  en: How regulation shifts activity into other venues or sectors
+  zh: 监管变化如何影响其他场所或相邻行业？
 - from: biting_hand
   to: robot_emission
-  en: Firms responding to policy and technological change
-  zh: 企业对政策及技术变化的反应
+  en: How firm characteristics shape responses to bans and automation
+  zh: 企业特征如何影响其对禁令与自动化的反应？
 - from: biting_hand
   to: job_ads_pulse
-  en: Online job postings as evidence on labor markets
-  zh: 从在线招聘信息观察劳动力市场
+  en: What vacancies reveal about labor demand beyond industry totals
+  zh: 招聘信息如何揭示行业总量背后的用工需求？
 - from: job_ads_pulse
   to: tracker
-  en: Monitoring Chinese recruitment markets
-  zh: 中国招聘市场的观测
-- from: building_wall
-  to: interpretable_text
-  en: LLM-assisted measurement from text
-  zh: 借助大模型进行文本测量
-- from: job_ads_pulse
-  to: interpretable_text
-  en: Interpretable measurement from unstructured text
-  zh: 从非结构化文本建立可解释的测量
+  en: Tracking hiring demand across Chinese recruitment platforms
+  zh: 跨平台追踪中国企业的招聘需求
+- from: biting_hand
+  to: tracker
+  en: Tracking changes in the number of advertised vacancies
+  zh: 用招聘广告追踪岗位数量变化
+- from: robot_emission
+  to: job_ads_pulse
+  en: Robot adoption in factories and exposure to AI in job tasks
+  zh: 工厂的机器人应用与岗位任务面临的 AI 影响
+
 - from: ai_loan
   to: interpretable_text
-  en: LLM-based analysis of unstructured information
-  zh: 大模型对非结构化信息的分析
+  en: What can language models infer from unstructured text?
+  zh: 大模型可以从非结构化文本中识别哪些信息？
 - from: gazetteer
   to: interpretable_text
-  en: Turning text into research data
-  zh: 将文本转化为研究数据
+  en: Turning passages of text into variables researchers can inspect
+  zh: 将文本转化为研究者可核查的变量
 - from: interpretable_text
   to: ai_reproducibility
-  en: Auditable empirical research
-  zh: 可核查的实证研究
+  en: Can independent checks recover the same labels or estimates?
+  zh: 独立检查能否得到一致的标注或估计结果？
 - from: ai_reproducibility
   to: reproai
-  en: AI-assisted replication workflows
-  zh: AI 辅助的复现流程
+  en: Preparing replication packages and rerunning the original code
+  zh: 整理复现材料与重新运行原始代码
 - from: ai_reproducibility
   to: replication_certification
-  en: Reliable evidence of computational reproducibility
-  zh: 计算可复现性的可靠证据
+  en: Comparing rerun results and documenting what actually ran
+  zh: 核对重跑结果并记录实际运行过程
 - from: replication_certification
   to: certify
-  en: Signed and timestamped replication records
-  zh: 带签名与时间戳的复现记录
+  en: Signing and timestamping the output of a replication run
+  zh: 为复现运行结果签名并加盖时间戳
+- from: reproai
+  to: replication_certification
+  en: What should authors provide with their data and code?
+  zh: 除数据与代码外，作者还应提供哪些复现材料？
+- from: ai_reproducibility
+  to: certify
+  en: What evidence can readers check after code has run?
+  zh: 代码运行之后，读者能核查哪些证据？
+
+- from: mining_disaster
+  to: prostitution
+  en: How career incentives and case quotas shape local officials’ decisions
+  zh: 晋升激励与办案指标如何影响地方官员的决策？
+- from: media_factions
+  to: prostitution
+  en: Why some cases attract coverage or enforcement while others do not
+  zh: 哪些案件更容易被报道或受到查处？
+- from: building_wall
+  to: biting_hand
+  en: Unintended effects of a policy on other users or adjacent industries
+  zh: 政策对其他用户或相邻行业产生的意外影响
+- from: building_wall
+  to: prostitution
+  en: How public visibility changes where people participate or operate
+  zh: 公开可见性如何影响人们选择在何处参与或活动？
+
+- from: building_wall
+  to: interpretable_text
+  en: Measuring regional discrimination in replies with language models
+  zh: 用大模型从回复文本中识别地域歧视
+- from: building_wall
+  to: ai_loan
+  en: How identity cues affect online replies and lending decisions
+  zh: 身份信息如何影响网上回复与信贷决策？
+- from: mining_disaster
+  to: gazetteer
+  en: Reconstructing local events from written records
+  zh: 根据书面记录还原地方事件
+- from: media_factions
+  to: gazetteer
+  en: Comparing accounts of local events across regions
+  zh: 比较各地关于地方事件的记录
+- from: gaslighting
+  to: ai_loan
+  en: Experiments on how others’ comments or AI advice shape judgments
+  zh: 通过实验考察他人评论或 AI 建议如何影响判断
+
+- from: job_ads_pulse
+  to: interpretable_text
+  en: Validating categories extracted from text against the original wording
+  zh: 回到原始文本检验提取的类别
+- from: job_ads_pulse
+  to: ai_loan
+  en: Which tasks can language models perform, including credit screening?
+  zh: 大模型能承担哪些工作任务，包括信贷筛选？
+- from: job_ads_pulse
+  to: gazetteer
+  en: Building structured data from job ads and local records
+  zh: 从招聘信息与地方文献中提取结构化数据
+- from: robot_emission
+  to: ai_loan
+  en: Automation in factory production and credit decisions
+  zh: 生产环节的自动化与信贷决策的自动化

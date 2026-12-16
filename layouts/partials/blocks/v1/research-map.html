@@ -5,6 +5,7 @@
 {{ range site.Data.research_map.projects }}
   {{ $tags := .tags | default slice }}
   {{ $title := index . (printf "label_%s" $lang) }}
+  {{ $short := index . (printf "short_%s" $lang) | default $title }}
   {{ $description := index . (printf "description_%s" $lang) }}
   {{ $url := .url }}
   {{ $fullTitle := $title }}
@@ -30,27 +31,49 @@
   {{ $area := "" }}
   {{ $also := slice }}
   {{ if $fields }}{{ $area = index $fields 0 }}{{ $also = after 1 $fields }}{{ end }}
-  {{ $projects = $projects | append (dict "id" .id "number" (add (len $projects) 1) "kind" .kind "published" $published "area" $area "also" $also "tags" $tags "label" $title "title" $fullTitle "description" $description "url" $url "venue" $venue) }}
+  {{ $projects = $projects | append (dict "id" .id "number" (add (len $projects) 1) "kind" .kind "published" $published "area" $area "also" $also "tags" $tags "label" $title "short" $short "title" $fullTitle "description" $description "url" $url "venue" $venue) }}
 {{ end }}
 {{ $areas := partial "research/fields.html" .wcPage }}
 {{ $css := resources.Get "scss/research-map.scss" | toCSS | minify | fingerprint }}
 {{ $js := resources.Get "js/research-map.js" | minify | fingerprint }}
 <link rel="stylesheet" href="{{ $css.RelPermalink }}">
 <div class="research-map" data-research-map data-lang="{{ $lang }}">
-  <div class="rm-heading"><h2>{{ .wcBlock.Title }}</h2><button class="rm-reset" type="button" hidden>{{ if $zh }}重置{{ else }}Reset{{ end }} ↺</button></div>
+  {{ $ids := slice }}
+  {{ range where $projects "area" "ne" "" }}{{ $ids = $ids | append .id }}{{ end }}
+  {{ $pairs := slice }}
+  {{ range site.Data.research_map_connections }}
+    {{ $pair := delimit (sort (slice .from .to)) "/" }}
+    {{ if or (eq .from .to) (not (in $ids .from)) (not (in $ids .to)) (in $pairs $pair) (not .en) (not .zh) }}
+      {{ errorf "Research map has an invalid or duplicate connection %s" $pair }}
+    {{ end }}
+    {{ $pairs = $pairs | append $pair }}
+  {{ end }}
+  <div class="section-topline chapter-heading rm-heading">
+    <div><h2>{{ .wcBlock.Title }}</h2></div>
+    <p class="rm-legend" hidden>
+      <span><i class="rm-solid"></i>{{ if $zh }}已发表／待刊{{ else }}Published / forthcoming{{ end }}</span>
+      <span><i></i>{{ if $zh }}工作论文{{ else }}Working paper{{ end }}</span>
+      <span><i class="rm-diamond"></i>{{ if $zh }}工具{{ else }}Tool{{ end }}</span>
+    </p>
+  </div>
   <div class="rm-visual" hidden>
     <div class="rm-canvas"></div>
-    <div class="rm-hover" hidden></div>
-    <div class="rm-pop" role="dialog" aria-label="{{ if $zh }}研究详情{{ else }}Research details{{ end }}" hidden>
-      <button class="rm-close" type="button" aria-label="{{ if $zh }}关闭{{ else }}Close{{ end }}">×</button>
-      <p class="rm-pop-tag"></p><h3 class="rm-pop-title"></h3><p class="rm-pop-venue"></p><p class="rm-pop-description"></p>
-      <a class="rm-pop-link"></a><p class="rm-pop-related"></p>
+    <div class="rm-caption" aria-live="polite" aria-atomic="true">
+      <span class="rm-help">{{ if $zh }}连线表示共同的研究问题或方法。悬停或轻点节点查看关联。{{ else }}Lines connect shared questions and methods. Hover or tap to explore.{{ end }}</span>
+      <span class="rm-readout" hidden></span>
     </div>
-    <div class="rm-bottom">
-      <p class="rm-legend"><span><i class="rm-symbol rm-solid"></i>{{ if $zh }}已发表／待刊{{ else }}Published / forthcoming{{ end }}</span><span><i class="rm-symbol rm-outline"></i>{{ if $zh }}工作论文{{ else }}Working paper{{ end }}</span><span><i class="rm-symbol rm-diamond"></i>{{ if $zh }}工具{{ else }}Tool{{ end }}</span></p>
-      <div class="rm-views" role="group" aria-label="{{ if $zh }}图谱视图{{ else }}Map view{{ end }}"><button type="button" data-view="tags" aria-pressed="false">Tags</button><span aria-hidden="true">·</span><button type="button" data-view="connections" aria-pressed="true">Connections</button></div>
-    </div>
-    <p class="rm-key">{{ if $zh }}连线表示共同研究问题与方法。移近节点查看联系，点选查看论文。{{ else }}Links connect shared questions and methods. Point to explore; select to read.{{ end }}</p>
+    <section class="rm-detail" id="rm-details" aria-labelledby="rm-title" hidden>
+      <button class="rm-close" type="button" aria-label="{{ if $zh }}关闭详情{{ else }}Close details{{ end }}">×</button>
+      <div class="rm-citation">
+        <p class="rm-meta"></p>
+        <h3 id="rm-title"><a class="rm-link"></a></h3>
+        <p class="rm-description"></p>
+      </div>
+      <div class="rm-related">
+        <h4>{{ if $zh }}相关研究{{ else }}Related work{{ end }}</h4>
+        <ul></ul>
+      </div>
+    </section>
   </div>
   <details class="rm-directory" open>
     <summary>{{ if $zh }}浏览全部 {{ len $projects }} 项研究与工具{{ else }}Browse all {{ len $projects }} papers & tools{{ end }}</summary>

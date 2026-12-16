@@ -1,6 +1,8 @@
 # Paper fields come from publication tags; tools inherit related paper tags where available.
 projects:
 - id: mining_disaster
+  short_en: Media & promotion
+  short_zh: 媒体与官员晋升
   kind: paper
   page: publication/mining_disaster
   source_lang: en
@@ -8,6 +10,8 @@ projects:
   label_zh: 媒体监督与官员晋升
   description_zh: 研究地方权力范围之外的媒体报道与官员职业发展的关系。
 - id: media_factions
+  short_en: Elite competition
+  short_zh: 精英竞争
   kind: paper
   page: publication/media_factions
   source_lang: en
@@ -15,6 +19,8 @@ projects:
   label_zh: 媒体报道与精英竞争
   description_zh: 研究政治精英之间的竞争如何影响地方媒体的腐败报道。
 - id: building_wall
+  short_en: Weibo location labels
+  short_zh: 微博位置标签
   kind: paper
   page: publication/building_wall
   source_lang: en
@@ -22,6 +28,8 @@ projects:
   label_zh: 身份披露与公共参与
   description_zh: 研究微博位置标签如何改变跨地区互动与公共参与。
 - id: gaslighting
+  short_en: Comment moderation
+  short_zh: 评论管理
   kind: paper
   page: publication/gaslighting
   source_lang: en
@@ -36,6 +44,8 @@ projects:
   label_zh: 执法裁量与法律变化
   description_zh: 研究法律变化如何通过执法裁量影响不同场所的执法行为。
 - id: biting_hand
+  short_en: Tutoring ban
+  short_zh: 教培禁令
   kind: paper
   page: publication/biting_hand
   source_lang: en
@@ -43,6 +53,8 @@ projects:
   label_zh: 教培禁令的经济影响
   description_zh: 研究教培禁令对招聘、企业进入退出及相关行业的影响。
 - id: robot_emission
+  short_en: Industrial robots
+  short_zh: 工业机器人
   kind: paper
   page: publication/robot_emission
   source_lang: en
@@ -67,6 +79,8 @@ projects:
   description_zh: 研究二氧化硫排污费征收标准改革的减排效果。
   description_en: An evaluation of whether reforms to sulfur dioxide discharge fees reduced emissions.
 - id: interpretable_text
+  short_en: LFD
+  short_zh: LFD
   kind: paper
   page: publication/interpretable_text
   source_lang: en
@@ -74,6 +88,8 @@ projects:
   label_zh: LFD · 可解释文本特征
   description_zh: 通过独立标注的一致性检验与标签解耦，发现可以解释和检验的文本特征。
 - id: job_ads_pulse
+  short_en: Job ads
+  short_zh: 招聘文本
   kind: paper
   page: publication/job_ads_pulse
   source_lang: en
@@ -81,6 +97,8 @@ projects:
   label_zh: 职位名称之下的劳动力市场
   description_zh: 从招聘文本中区分任职要求与工作任务，观察职业内部的变化。
 - id: ai_loan
+  short_en: Credit screening
+  short_zh: 信贷筛选
   kind: paper
   page: publication/ai_loan
   source_lang: en
@@ -88,6 +106,8 @@ projects:
   label_zh: AI 筛选、偏差与信任
   description_zh: 通过信贷实验研究人类与大模型的决策准确性、偏差及协作。
 - id: ai_reproducibility
+  short_en: AI replication
+  short_zh: AI 辅助复现
   kind: paper
   page: publication/ai_reproducibility
   source_lang: en
@@ -95,6 +115,8 @@ projects:
   label_zh: AI 辅助复现与再分析
   description_zh: 运用 AI 辅助流程重建计算环境、运行原始代码并核对论文结果。
 - id: replication_certification
+  short_en: Replication certification
+  short_zh: 复现认证
   kind: paper
   page: publication/replication_certification
   source_lang: en
@@ -111,6 +133,8 @@ projects:
   tags:
   - GenAI
 - id: tracker
+  short_en: Job market tracker
+  short_zh: 招聘市场追踪
   kind: tool
   label_en: Chinese Job Market Tracker
   label_zh: 中国招聘市场追踪

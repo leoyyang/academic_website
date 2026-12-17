@@ -1,35 +1,29 @@
 # Keep only specific shared research questions, empirical tasks, or paper–tool pairs.
 # A shared tag alone is insufficient. A project can stand on its own.
-# Optional preview numbers set the order of the idle animation.
 - from: mining_disaster
   to: media_factions
   en: How newspaper coverage of local failures and corruption relates to officials’ promotions
   zh: 矿难和腐败案件的报纸报道与官员晋升有何关系？
 - from: building_wall
   to: gaslighting
-  preview: 4
   en: How location labels and comment moderation affect participation on Weibo
   zh: 位置标签和评论管理如何影响微博用户参与讨论？
 
 - from: biting_hand
   to: job_ads_pulse
-  preview: 6
   en: Measuring changes in employer demand through online job postings in China
   zh: 用中国在线招聘广告衡量企业用工需求的变化
 - from: job_ads_pulse
   to: tracker
-  preview: 2
   en: The tracker shows posting volumes and the paper examines what employers ask for in those ads
   zh: 追踪工具展示招聘广告数量的变化，论文分析广告中的任职要求和工作任务
 
 - from: gaslighting
   to: interpretable_text
-  preview: 1
   en: Which Weibo posts are more likely to have their comments filtered?
   zh: 哪些微博帖子更容易出现评论筛选？
 - from: ai_loan
   to: interpretable_text
-  preview: 5
   en: Predicting default in peer-to-peer lending from borrower information
   zh: 根据借款人信息判断网络借贷中的违约风险
 
@@ -43,6 +37,5 @@
   zh: 读者如何核实论文代码重新运行的过程和结果？
 - from: replication_certification
   to: certify
-  preview: 3
   en: Certify implements the paper’s method for signing and timestamping a computational run
   zh: Certify 实现了论文提出的认证方法，为计算记录签名并加盖时间戳

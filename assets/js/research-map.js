@@ -44,6 +44,16 @@
     ]
   };
   const nameSpace = 'http://www.w3.org/2000/svg';
+  const paperRadius = 10, toolRadius = 11.8, markStroke = 2.5;
+  const arcStroke = 2.8, arcGap = 2.5;
+  // The diamond's 90° miter extends farther than the round mark's stroke.
+  // Measure from the painted edge, keeping the gap fixed as each mark scales.
+  function positionArc(n) {
+    const outer = n.p.kind === 'tool' ? toolRadius + markStroke / Math.SQRT2 : paperRadius + markStroke / 2;
+    const radius = outer + arcStroke / 2 + arcGap / n.r.value;
+    const x = 12, y = Math.sqrt(radius * radius - x * x);
+    n.arc.setAttribute('d', 'M-'+x+' '+y+' A'+radius+' '+radius+' 0 0 0 '+x+' '+y);
+  }
   const clamp = (x, lo, hi) => Math.min(hi, Math.max(lo, x));
   function svgEl(parent, tag, attrs) {
     const item = document.createElementNS(nameSpace, tag);
@@ -86,7 +96,9 @@
     let width, height, compact, inside = !('IntersectionObserver' in window), frame = 0, last = 0;
     let over = null, focus = null, selected = null, pointer = null, drag = null;
     let ignoreClick = false, previousKey = '';
-    const current = () => over || focus || selected;
+    let preview = null;
+    const manual = () => over || focus || selected;
+    const current = () => manual() || preview;
     const activeNode = () => current()?.p ? current() : null;
     const activeTag = () => current()?.tag || activeNode()?.p.area;
     const announce = $('.rm-readout');
@@ -149,18 +161,21 @@
         'aria-expanded': false, 'aria-controls': 'rm-details', 'data-id': p.id});
       const hit = svgEl(el, 'circle', {class: 'rm-hit'});
       const glyph = svgEl(el, 'g', {class: 'rm-glyph'});
+      const mark = {'stroke-width': markStroke, class: 'rm-mark'};
       if (p.kind === 'tool') {
-        svgEl(glyph, 'path', {class: 'rm-mark', d: 'M0 -11.8 L11.8 0 0 11.8 -11.8 0 Z'});
+        const r = toolRadius;
+        svgEl(glyph, 'path', {...mark, d: 'M0 -'+r+' L'+r+' 0 0 '+r+' -'+r+' 0 Z'});
       } else {
-        svgEl(glyph, 'circle', {class: 'rm-mark' + (p.published ? ' rm-solid' : ''), r: 10});
+        if (p.published) mark.class += ' rm-solid';
+        svgEl(glyph, 'circle', {...mark, r: paperRadius});
       }
-      if (p.also.length) svgEl(glyph, 'path', {d:'M-12 8 A14.4 14.4 0 0 0 12 8', class: 'rm-also rm-' + p.also[0]});
+      const arc = p.also.length ? svgEl(glyph, 'path', {'stroke-width': arcStroke, class: 'rm-also rm-' + p.also[0]}) : null;
       const label = document.createElement('span');
       label.className = 'rm-label rm-' + p.area;
       label.textContent = p.short;
       label.setAttribute('aria-hidden', 'true');
       canvas.appendChild(label);
-      const n = {el, hit, glyph, p, label, links: new Map(), x: axis(0), y: axis(0), r: axis(1)};
+      const n = {el, hit, glyph, arc, p, label, links: new Map(), x: axis(0), y: axis(0), r: axis(1)};
       nodes.set(p.id, n);
       bind(n);
       draggable(n);
@@ -169,36 +184,32 @@
       const a = nodes.get(c.from), b = nodes.get(c.to);
       const cross = a.p.area !== b.p.area;
       const path = svgEl(under, 'path', {class: 'rm-edge ' + (cross ? 'rm-between' : 'rm-within rm-'+a.p.area),
-        'data-from': c.from, 'data-to': c.to, 'pathLength': 1});
-      const e = {a, b, cross, path, note: c[lang], order: c.preview};
+        'data-from': c.from, 'data-to': c.to});
+      const e = {a, b, cross, path, note: c[lang]};
       a.links.set(b, e);
       b.links.set(a, e);
       return e;
     });
-    // Trace a small selection of real edges. Passive previews never take
-    // focus, change the selection, open details or update the live region.
-    const tour = edges.filter(e => e.order).sort((a,b) => a.order-b.order);
-    const trace = svgEl(under, 'path', {pathLength: 1, class: 'rm-trace'});
+    // Supply an idle hover target to the same renderer used by the pointer.
+    // Only explicit selections open details or take keyboard focus.
+    const tour = (data.tour || []).map(id => nodes.get(id)).filter(n => n?.links.size);
     const motion = $('.rm-motion');
-    let preview = null, next = 0, timer = 0, paused = false;
-    function schedulePreview(delay) {
+    let next = 0, timer = 0, paused = false;
+    function canPreview() {
+      return tour.length && inside && !document.hidden && !reduced.matches &&
+        !paused && !manual() && !drag;
+    }
+    function refresh(delay = 1800) {
       clearTimeout(timer);
-      if (preview) {
-        preview = null;
-        trace.removeAttribute('d');
-        trace.setAttribute('class','rm-trace');
-        labelAround(null);
-        targets();
-      }
-      if (!tour.length || current() || drag || paused || reduced.matches || document.hidden || !inside) return;
+      preview = null;
+      render();
+      if (!canPreview()) return;
       timer = setTimeout(() => {
+        if (!canPreview()) return;
         preview = tour[next];
         next = (next + 1) % tour.length;
-        trace.setAttribute('d', curve(preview));
-        trace.setAttribute('class','rm-trace rm-' + preview.a.p.area + ' is-running');
-        labelAround(preview.a);
-        targets();
-        timer = setTimeout(() => schedulePreview(650), 3200);
+        render();
+        timer = setTimeout(() => refresh(650), 3500);
       }, delay);
     }
     function updateMotion() {
@@ -207,7 +218,7 @@
       const text = paused ? tr('Play connection highlights','播放关联动效') : tr('Pause connection highlights','暂停关联动效');
       motion.setAttribute('aria-label',text);
       motion.title = text;
-      schedulePreview(350);
+      refresh(350);
       targets();
     }
     motion.addEventListener('click', () => { paused = !paused; updateMotion(); });
@@ -269,6 +280,7 @@
         moving = step(n.r, dt, snap) || moving;
         n.el.setAttribute('transform', 'translate('+n.x.value+' '+n.y.value+')');
         n.glyph.setAttribute('transform', 'scale('+n.r.value+')');
+        if (n.arc) positionArc(n);
         if (n.place) {
           const dx = (n.x.value-n.bx)*n.place.scale;
           const dy = (n.y.value-n.by)*n.place.scale;
@@ -276,7 +288,6 @@
         }
       });
       edges.forEach(e => e.path.setAttribute('d', curve(e)));
-      if (preview) trace.setAttribute('d', curve(preview));
       last = moving ? time : 0;
       if (moving) wake();
     }
@@ -301,8 +312,7 @@
         }
         n.x.target = reduced.matches ? n.bx : x;
         n.y.target = reduced.matches ? n.by : y;
-        const featured = preview && incident(preview,n);
-        n.r.target = main === n ? 1.48 : related || featured ? 1.17 : (!main && has(n, field) ? 1.13 : 1);
+        n.r.target = main === n ? 1.48 : related ? 1.17 : (!main && has(n, field) ? 1.13 : 1);
       });
       wake();
     }
@@ -311,7 +321,7 @@
     // font metrics against tag names, points, and earlier names. A phone has
     // room for one caption and the related links below the plot.
     function labelAround(main) {
-      nodes.forEach(n => { n.place = null; n.label.classList.remove('is-visible','is-main','is-preview'); });
+      nodes.forEach(n => { n.place = null; n.label.classList.remove('is-visible','is-main'); });
       if (!main || drag?.moved || compact) return;
       const scale = canvas.clientWidth/width;
       const blocks = marks.map(m => {
@@ -321,11 +331,10 @@
       });
       const candidates = [[0,-1],[0,1],[-1,0],[1,0],[0,-1.55],[0,1.55],[-1,-1],[1,-1],[-1,1],[1,1]];
       const pair = selected?.p && selected.links.get(main);
-      const list = preview ? [preview.a,preview.b] : pair ? [main,selected] : [main, ...main.links.keys()];
-      const samples = (preview ? edges : pair ? [pair] : [...main.links.values()]).flatMap(e => e.samples);
+      const list = pair ? [main,selected] : [main, ...main.links.keys()];
+      const samples = (pair ? [pair] : [...main.links.values()]).flatMap(e => e.samples);
       const sizes = list.map(n => {
-        n.label.classList.toggle('is-main',!preview && n === main);
-        n.label.classList.toggle('is-preview',!!preview);
+        n.label.classList.toggle('is-main',n === main);
         return n;
       }).map(n => [n.label.offsetWidth,n.label.offsetHeight]);
       for (const n of list) {
@@ -335,7 +344,8 @@
         let best, score = Infinity;
         for (const [a,b] of candidates) {
           const left = clamp(n.bx*scale + a*(gap+w/2)-w/2, 0, canvas.clientWidth-w);
-          const top = clamp(n.by*scale + b*(gap+h/2)-h/2, 0, height*scale-h);
+          const below = b>0 && n.arc ? 6*scale : 0;
+          const top = clamp(n.by*scale + b*(gap+h/2+below)-h/2, 0, height*scale-h);
           const box = [left,top,left+w,top+h];
           const overlap = blocks.some(r => r[0]<box[2]+2 && r[1]<box[3]+2 && r[2]>left-2 && r[3]>top-2);
           if (overlap) continue;
@@ -356,12 +366,13 @@
         n.label.classList.add('is-visible');
       }
     }
-    function refresh() {
+    function render() {
       const n = activeNode(), field = activeTag();
+      // Show the same caption, without repeatedly announcing idle changes.
+      $('.rm-caption').setAttribute('aria-live', preview ? 'off' : 'polite');
       const key = [n?.p.id,field,selected?.p?.id,selected?.tag,!!drag?.moved].join('|');
       if (key === previousKey) return;
       previousKey = key;
-      schedulePreview(1800);
       const pair = selected?.p && n ? selected.links.get(n) : null;
       const highlighted = new Set();
       const direct = new Set();
@@ -491,8 +502,9 @@
     });
     svg.addEventListener('pointerleave',() => {
       if (drag) return;
-      over = null; pointer = null;
-      refresh(); targets();
+      pointer = null;
+      if (over) { over = null; refresh(); }
+      targets();
     });
     svg.addEventListener('click',e => {
       if (ignoreClick) { ignoreClick = false; return; }
@@ -518,7 +530,7 @@
       if (selected && !e.composedPath().includes(root)) choose(null,false);
     });
     reduced.addEventListener('change',updateMotion);
-    document.addEventListener('visibilitychange',() => { schedulePreview(650); wake(); });
+    document.addEventListener('visibilitychange',() => { refresh(650); wake(); });
     $('.rm-visual').hidden=false;
     $('.rm-legend').hidden=false;
     $('.rm-directory').open=false;
@@ -533,10 +545,11 @@
     }).observe(root);
     if ('IntersectionObserver' in window) new IntersectionObserver(entries => {
       inside=entries[0].intersectionRatio >= .35;
-      schedulePreview(650);
+      refresh(500);
       wake();
     }, {threshold:.35}).observe(canvas);
-    document.fonts?.ready.then(() => labelAround(activeNode() || preview?.a));
+    // The bold face can load only after the first hover reveals its title.
+    document.fonts?.addEventListener('loadingdone', () => labelAround(activeNode()));
   }
   document.querySelectorAll('[data-research-map]').forEach(mount);
 }());

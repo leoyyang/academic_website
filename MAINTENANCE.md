@@ -43,7 +43,9 @@ Homepage paper cards use equal column widths and stretch to the tallest paper in
 
 Keep arXiv IDs and versions in the resource or citation metadata. The standard button label is `arXiv`. Type 3 entries default to Working paper. A verified workshop presentation can use `workshop` for the highlighted display credit and the detail page for its exact title. Keep `publication` for the venue of the cited work. The cards and map share `layouts/partials/research/paper-status.html`.
 
-The three tinted regions follow the primary tags. Check both `contours` layouts in `assets/js/research-map.js` when moving nodes. Unconnected nodes can stand alone. Optional `preview` numbers in `data/research_map_connections.yaml` determine which existing connections animate in sequence. Manual exploration takes priority and reduced motion disables playback.
+The three tinted regions follow the primary tags. Check both `contours` layouts in `assets/js/research-map.js` when moving nodes. Unconnected nodes can stand alone. The `tour` list in `data/research_map.yaml` sets the order of automatic node hovers. Each uses the same highlight, direct neighbours and labels as a manual hover. Manual exploration takes priority and reduced motion disables playback.
+
+A lower arc shows the second field in its own colour. Keep its gap measured from the painted edge of the circle or the diamond's mitered tip, including during hover scaling.
 
 All desktop pairs share heading, resource, Abstract, and Listen rows via CSS subgrid on desktop while collapsed. Shorter metadata leaves space before resources, and wrapped resource buttons still preserve disclosure alignment. When any disclosure opens, the group switches to independent card heights; closing all disclosures restores alignment. On mobile, cards use natural vertical flow. English homepage author/venue text is 14px and resource controls are 13px; archive headings, filters, and resource controls share the homepage styling.
 

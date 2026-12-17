@@ -1,4 +1,11 @@
 # Paper fields come from publication tags; tools inherit related paper tags where available.
+tour:
+- ai_reproducibility
+- gaslighting
+- job_ads_pulse
+- interpretable_text
+- replication_certification
+
 projects:
 - id: mining_disaster
   short_en: Media & promotion

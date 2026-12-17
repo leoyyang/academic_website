@@ -44,16 +44,6 @@
     ]
   };
   const nameSpace = 'http://www.w3.org/2000/svg';
-  const paperRadius = 10, toolRadius = 11.8, markStroke = 2.5;
-  const arcStroke = 2.8, arcGap = 2.5;
-  // The diamond's 90° miter extends farther than the round mark's stroke.
-  // Measure from the painted edge, keeping the gap fixed as each mark scales.
-  function positionArc(n) {
-    const outer = n.p.kind === 'tool' ? toolRadius + markStroke / Math.SQRT2 : paperRadius + markStroke / 2;
-    const radius = outer + arcStroke / 2 + arcGap / n.r.value;
-    const x = 12, y = Math.sqrt(radius * radius - x * x);
-    n.arc.setAttribute('d', 'M-'+x+' '+y+' A'+radius+' '+radius+' 0 0 0 '+x+' '+y);
-  }
   const clamp = (x, lo, hi) => Math.min(hi, Math.max(lo, x));
   function svgEl(parent, tag, attrs) {
     const item = document.createElementNS(nameSpace, tag);
@@ -161,21 +151,21 @@
         'aria-expanded': false, 'aria-controls': 'rm-details', 'data-id': p.id});
       const hit = svgEl(el, 'circle', {class: 'rm-hit'});
       const glyph = svgEl(el, 'g', {class: 'rm-glyph'});
-      const mark = {'stroke-width': markStroke, class: 'rm-mark'};
-      if (p.kind === 'tool') {
-        const r = toolRadius;
-        svgEl(glyph, 'path', {...mark, d: 'M0 -'+r+' L'+r+' 0 0 '+r+' -'+r+' 0 Z'});
-      } else {
-        if (p.published) mark.class += ' rm-solid';
-        svgEl(glyph, 'circle', {...mark, r: paperRadius});
+      const mark = p.kind === 'tool'
+        ? svgEl(glyph, 'path', {class:'rm-mark', d:'M0 -11.8 L11.8 0 0 11.8 -11.8 0 Z'})
+        : svgEl(glyph, 'circle', {class:'rm-mark' + (p.published ? ' rm-solid' : ''), r:10});
+      if (p.also.length) {
+        // Both halves share the same outline and scale together during hover.
+        const right = mark.cloneNode(false);
+        right.setAttribute('class', 'rm-second rm-' + p.also[0]);
+        glyph.appendChild(right);
       }
-      const arc = p.also.length ? svgEl(glyph, 'path', {'stroke-width': arcStroke, class: 'rm-also rm-' + p.also[0]}) : null;
       const label = document.createElement('span');
       label.className = 'rm-label rm-' + p.area;
       label.textContent = p.short;
       label.setAttribute('aria-hidden', 'true');
       canvas.appendChild(label);
-      const n = {el, hit, glyph, arc, p, label, links: new Map(), x: axis(0), y: axis(0), r: axis(1)};
+      const n = {el, hit, glyph, p, label, links: new Map(), x: axis(0), y: axis(0), r: axis(1)};
       nodes.set(p.id, n);
       bind(n);
       draggable(n);
@@ -280,7 +270,6 @@
         moving = step(n.r, dt, snap) || moving;
         n.el.setAttribute('transform', 'translate('+n.x.value+' '+n.y.value+')');
         n.glyph.setAttribute('transform', 'scale('+n.r.value+')');
-        if (n.arc) positionArc(n);
         if (n.place) {
           const dx = (n.x.value-n.bx)*n.place.scale;
           const dy = (n.y.value-n.by)*n.place.scale;
@@ -344,8 +333,7 @@
         let best, score = Infinity;
         for (const [a,b] of candidates) {
           const left = clamp(n.bx*scale + a*(gap+w/2)-w/2, 0, canvas.clientWidth-w);
-          const below = b>0 && n.arc ? 6*scale : 0;
-          const top = clamp(n.by*scale + b*(gap+h/2+below)-h/2, 0, height*scale-h);
+          const top = clamp(n.by*scale + b*(gap+h/2)-h/2, 0, height*scale-h);
           const box = [left,top,left+w,top+h];
           const overlap = blocks.some(r => r[0]<box[2]+2 && r[1]<box[3]+2 && r[2]>left-2 && r[3]>top-2);
           if (overlap) continue;

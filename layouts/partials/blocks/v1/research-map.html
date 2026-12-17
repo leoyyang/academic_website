@@ -54,13 +54,6 @@
       <span><i class="rm-solid"></i>{{ if $zh }}已发表／待刊{{ else }}Published / forthcoming{{ end }}</span>
       <span><i></i>{{ if $zh }}工作论文{{ else }}Working paper{{ end }}</span>
       <span><i class="rm-diamond"></i>{{ if $zh }}工具{{ else }}Tool{{ end }}</span>
-      <span title="{{ if $zh }}弧线颜色表示这项研究或工具还属于哪个领域{{ else }}The arc color shows the second field of a paper or tool.{{ end }}">
-        <svg width="14" height="16" viewBox="-7 -6 14 16" fill="none" stroke-width="1.5" aria-hidden="true">
-          <circle r="4" stroke="currentColor"/>
-          <path d="M-6 4.5 A7.5 7.5 0 0 0 6 4.5" stroke="var(--rm-GenAI)" stroke-linecap="round"/>
-        </svg>
-        {{ if $zh }}第二研究领域{{ else }}Second field{{ end }}
-      </span>
       <button class="rm-motion" type="button" hidden>
         <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true">
           <path class="rm-pause" d="M4 3h2.5v10H4zM9.5 3H12v10H9.5z"/>

@@ -53,10 +53,10 @@
   .rm-edge.is-dim { opacity: 0; }
   .rm-node.is-dim, .rm-tag.is-dim { opacity: .21; }
   .rm-node.is-local { opacity: .76; }
-  .rm-glyph { pointer-events: none; }
-  .rm-mark { stroke: var(--rm-color); fill: var(--page); }
+  .rm-glyph { pointer-events: none; stroke-width: 2.5; }
+  .rm-mark, .rm-second { stroke: var(--rm-color); fill: var(--page); }
   .rm-mark.rm-solid { fill: var(--rm-color); }
-  .rm-also { fill: none; stroke: var(--rm-color); stroke-linecap: round; }
+  .rm-second { fill: none; clip-path: inset(0 0 0 50%) stroke-box; }
   .rm-label { position: absolute; top: 0; left: 0; width: max-content; max-width: 175px; padding: 2px 4px;
     font: 500 12px/1.35 var(--rm-reading); color: var(--ink); text-align: center;
     text-wrap: balance; pointer-events: none; opacity: 0; visibility: hidden; }
@@ -93,9 +93,7 @@
     .rm-motion { position: absolute; top: 13px; right: 0; width: 32px; height: 32px; }
     .rm-legend { font-size: 11px; gap: 3px 12px; }
     .rm-legend span { gap: 5px; }
-    @media(max-width: 425px) {
-      &[data-lang="en"] .rm-legend { display: grid; grid-template-columns: max-content max-content; }
-    }
+    @media(max-width: 340px) { .rm-legend { column-gap: 8px; } }
     .rm-tag text { font-size: 26px; }
     .rm-canvas { max-width: 400px; margin: 3px auto; }
 

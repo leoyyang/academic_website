@@ -43,6 +43,8 @@ Homepage paper cards use equal column widths and stretch to the tallest paper in
 
 Keep arXiv IDs and versions in the resource or citation metadata. The standard button label is `arXiv`. Type 3 entries default to Working paper. A verified workshop presentation can use `workshop` for the highlighted display credit and the detail page for its exact title. Keep `publication` for the venue of the cited work. The cards and map share `layouts/partials/research/paper-status.html`.
 
+The bilingual homepage renders the map once in `research-list.html`, below the Research heading and before the paper list. Both menus target `#featured`. The older `#research-map` anchor still leads to the same heading, and the archive link opens the full list.
+
 The three tinted regions follow the primary tags. Check both `contours` layouts in `assets/js/research-map.js` when moving nodes. Unconnected nodes can stand alone. The `tour` list in `data/research_map.yaml` sets the order of automatic node hovers. Each uses the same highlight, direct neighbours and labels as a manual hover. Manual exploration takes priority and reduced motion disables playback.
 
 For papers and tools with two fields, the primary colour forms the outer ring and the second colour forms the inner ring. Each occupies half the original stroke width. The fill still indicates publication status.

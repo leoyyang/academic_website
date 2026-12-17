@@ -1,6 +1,7 @@
-// Follow the homepage chapter spacing, display type and theme colours.
-#research-map { padding-block: 8px 0 !important; scroll-margin-top: 0; }
+// The map opens the Research chapter, above the publication filters.
+#research-map > .chapter-heading { padding-bottom: 12px; }
 .research-map {
+  margin-bottom: 20px;
   --rm-Media: var(--accent);
   --rm-GenAI: #435f79;
   --rm-Labor: #437266;
@@ -11,19 +12,16 @@
   .rm-Labor { --rm-color: var(--rm-Labor); }
   .rm-GenAI { --rm-color: var(--rm-GenAI); }
   button { font: inherit; color: inherit; border: 0; padding: 0; background: none; cursor: pointer; }
-  // Use the homepage type and a tighter figure heading.
-  .section-topline.rm-heading { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; padding-block: 13px 6px; }
   &:not(.rm-mobile) {
     display: grid;
     grid-template-columns: minmax(0, 1fr) auto;
     column-gap: 16px;
     .rm-visual { display: contents; }
-    .rm-heading, .rm-canvas, .rm-detail, .rm-directory[open] { grid-column: 1 / -1; }
+    .rm-legend, .rm-canvas, .rm-detail, .rm-directory[open] { grid-column: 1 / -1; }
     .rm-caption { grid-area: 3 / 1; }
     .rm-directory:not([open]) { grid-area: 3 / 2; border-top: 0; }
   }
-  .rm-heading h2 { margin: 0; }
-  .rm-legend { display: flex; flex-wrap: wrap; gap: 6px 18px; margin: 0 0 4px; font: 12px/1.6 var(--rm-reading); color: var(--muted); }
+  .rm-legend { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 18px; margin: 0 0 8px; font: 12px/1.6 var(--rm-reading); color: var(--muted); }
   .rm-legend span { display: inline-flex; align-items: center; gap: 7px; }
   .rm-legend i { height: 9px; width: 9px; border-radius: 50%; border: 1.5px solid currentColor; }
   .rm-legend .rm-solid { background: currentColor; }
@@ -95,11 +93,14 @@
   .rm-list-number,.rm-tool-label { font: 11px var(--meta-font,monospace); color: var(--muted); }
   .rm-directory li a:hover,.rm-link:hover,.rm-close:hover { color: var(--accent); }
   &.rm-mobile {
-    .section-topline.rm-heading { position: relative; flex-direction: column; align-items: flex-start; gap: 4px; padding-bottom: 2px; }
-    .rm-motion { position: absolute; top: 13px; right: 0; width: 32px; height: 32px; }
+    .rm-motion { margin-left: auto; width: 24px; height: 28px; }
     .rm-legend { font-size: 11px; gap: 3px 12px; }
     .rm-legend span { gap: 5px; }
-    @media(max-width: 340px) { .rm-legend { column-gap: 8px; } }
+    @media(max-width: 365px) {
+      .rm-legend { font-size: clamp(10px, 3.1vw, 11px); column-gap: 8px; }
+      .rm-legend span { gap: 3px; }
+      .rm-motion { width: 18px; }
+    }
     .rm-tag text { font-size: 26px; }
     .rm-canvas { max-width: 400px; margin: 3px auto; }
 

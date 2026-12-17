@@ -1,5 +1,12 @@
 <div data-research-list>
-  <div class="section-topline chapter-heading"><div>{{ partial "english/section-label.html" (dict "number" "01" "label" "Research & publications") }}<h2>{{ .wcBlock.Title }}</h2></div><a class="section-link" href="{{ "/publication/" | relLangURL }}">{{ partial "english/ui-text.html" "Full research archive" }} <span aria-hidden="true">→</span></a></div>
+  {{/* Keep existing #research-map links at the shared Research heading. */}}
+  <div id="research-map">
+    <div class="section-topline chapter-heading">
+      <div>{{ partial "english/section-label.html" (dict "number" "01" "label" "Research & publications") }}<h2>{{ .wcBlock.Title }}</h2></div>
+      <a class="section-link" href="{{ "/publication/" | relLangURL }}">{{ partial "english/ui-text.html" "Full research archive" }} <span aria-hidden="true">→</span></a>
+    </div>
+    {{ partial "blocks/v1/research-map.html" . }}
+  </div>
   {{ partial "research/filters.html" .wcPage }}
   <div class="research-years{{ if and (eq site.Language.Lang "zh") (eq (len (where (where site.RegularPages "Section" "publication") "Params.featured" true)) 2) }} research-years--paired{{ end }}">
   {{ range ((where (where site.RegularPages "Section" "publication") "Params.featured" true).ByDate.Reverse).GroupByDate "2006" }}

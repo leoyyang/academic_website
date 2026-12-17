@@ -29,7 +29,7 @@ en:
   menu:
     main:
       - {name: About, url: '/#about', weight: 10}
-      - {name: Research, url: '/publication/', weight: 20}
+      - {name: Research, url: '/#featured', weight: 20}
       - {name: 'Software & Data', url: '/#software', weight: 30}
       - {name: 'Data Insights', url: '/#posts', weight: 40}
       - {name: Talks, url: '/#talks', weight: 50}

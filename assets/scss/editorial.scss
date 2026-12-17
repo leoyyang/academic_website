@@ -38,7 +38,9 @@ html[lang="en-us"], html[lang^="zh"] {
   .section-topline h2 { font-family: 'Newsreader', serif; font-size: 48px; font-weight: 400; line-height: 1.05; letter-spacing: -.035em; }
   .section-link { font-size: 12px; }
   .section-link > span { width: 28px; height: 28px; border-radius: 50%; display: inline-grid; place-items: center; background: var(--surface); }
-  #featured { padding-top: 48px !important; }
+  // Give both homepage Research anchors the same clearance below the fixed menu.
+  #featured { padding-top: 0 !important; }
+  #featured #research-map { padding-top: 48px; }
   :is(#featured, .research-index) .research-filters { padding-top: 0; gap: 8px; }
   :is(#featured, .research-index) .research-filters button { border: 0; border-radius: 50px; background: var(--surface); font-size: 12px; padding: 9px 16px; }
   :is(#featured, .research-index) .research-filters button[aria-pressed='true'] { color: var(--page); background: var(--accent); }

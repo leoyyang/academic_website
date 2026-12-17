@@ -54,9 +54,15 @@
   .rm-node.is-dim, .rm-tag.is-dim { opacity: .21; }
   .rm-node.is-local { opacity: .76; }
   .rm-glyph { pointer-events: none; stroke-width: 2.5; }
-  .rm-mark, .rm-second { stroke: var(--rm-color); fill: var(--page); }
+  .rm-mark { stroke: var(--rm-color); fill: var(--page); }
   .rm-mark.rm-solid { fill: var(--rm-color); }
-  .rm-second { fill: none; clip-path: inset(0 0 0 50%) stroke-box; }
+  // Overlay the inner half of the original 2.5-unit stroke. Both outlines
+  // scale with the same glyph, preserving the outside edge and the opening.
+  .rm-inner { fill: none; stroke: var(--rm-color); }
+  circle.rm-inner { clip-path: circle(50%) fill-box; }
+  path.rm-inner { clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%) fill-box; }
+  .rm-Labor .rm-dual .rm-mark { stroke: #12513e; }
+  .rm-inner.rm-GenAI { stroke: #69b2fc; }
   .rm-label { position: absolute; top: 0; left: 0; width: max-content; max-width: 175px; padding: 2px 4px;
     font: 500 12px/1.35 var(--rm-reading); color: var(--ink); text-align: center;
     text-wrap: balance; pointer-events: none; opacity: 0; visibility: hidden; }
@@ -112,4 +118,9 @@
   }
   @media(forced-colors: active) { .rm-backgrounds { display: none; } }
 }
-body.dark .research-map { --rm-GenAI: #a9c8eb; --rm-Labor: #92d4bc; }
+body.dark .research-map {
+  --rm-GenAI: #a9c8eb;
+  --rm-Labor: #92d4bc;
+  .rm-Labor .rm-dual .rm-mark { stroke: #8ce5bd; }
+  .rm-inner.rm-GenAI { stroke: #3577ca; }
+}

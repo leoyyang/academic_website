@@ -155,10 +155,11 @@
         ? svgEl(glyph, 'path', {class:'rm-mark', d:'M0 -11.8 L11.8 0 0 11.8 -11.8 0 Z'})
         : svgEl(glyph, 'circle', {class:'rm-mark' + (p.published ? ' rm-solid' : ''), r:10});
       if (p.also.length) {
-        // Both halves share the same outline and scale together during hover.
-        const right = mark.cloneNode(false);
-        right.setAttribute('class', 'rm-second rm-' + p.also[0]);
-        glyph.appendChild(right);
+        // The fill boundary bisects the stroke, even along the diamond's sides.
+        const inner = mark.cloneNode(false);
+        inner.setAttribute('class', 'rm-inner rm-' + p.also[0]);
+        glyph.classList.add('rm-dual');
+        glyph.appendChild(inner);
       }
       const label = document.createElement('span');
       label.className = 'rm-label rm-' + p.area;

@@ -14,6 +14,7 @@
   {{ $url = $url | relURL }}
   {{ if not (in $seen $url) }}
     {{ $name := .name }}
+    {{ if findRE `(?i)^https?://(www\.)?arxiv\.org/abs/` $url }}{{ $name = "arXiv" }}{{ end }}
     {{ if strings.HasSuffix (lower $url) ".pdf" }}{{ if in (slice "Pre-Print" "Post-Print") $name }}{{ $name = "PDF" }}{{ end }}{{ end }}
     {{ $links = $links | append (dict "url" $url "name" $name "icon" (.icon | default "") "icon_pack" (.icon_pack | default "")) }}{{ $seen = $seen | append $url }}
   {{ end }}

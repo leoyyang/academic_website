@@ -27,6 +27,22 @@
     Labor: [864, 23, 301,  18],
     GenAI: [466, 225, 167, 301]
   };
+  // One contour per primary tag in each layout. Keep the tag names in the
+  // surrounding whitespace and leave room for the points to move inside.
+  const contours = {
+    Media: [
+      'M42 94 C42 37 124 59 196 39 S290 78 290 118 S205 186 134 186 C83 186 42 142 42 94Z',
+      'M5 84 C5 40 60 43 104 36 S160 69 160 101 S92 156 45 156 C18 156 5 123 5 84Z'
+    ],
+    Labor: [
+      'M705 82 C705 41 727 21 779 34 C814 43 827 47 858 49 C913 53 959 86 959 138 C959 181 882 212 826 212 S705 148 705 82Z',
+      'M189 106 C189 66 209 30 246 34 S360 41 360 108 C360 149 310 183 278 183 S189 145 189 106Z'
+    ],
+    GenAI: [
+      'M320 172 C320 112 410 54 477 54 S699 106 699 171 C699 214 620 241 577 241 C518 241 535 189 466 189 S417 235 359 235 C330 235 320 205 320 172Z',
+      'M19 245 C19 172 89 150 141 150 C210 150 225 179 270 189 C360 209 348 247 293 261 C233 277 194 281 146 276 C86 270 19 314 19 245Z'
+    ]
+  };
   const nameSpace = 'http://www.w3.org/2000/svg';
   const clamp = (x, lo, hi) => Math.min(hi, Math.max(lo, x));
   function svgEl(parent, tag, attrs) {
@@ -60,13 +76,14 @@
     const reduced = matchMedia('(prefers-reduced-motion: reduce)');
     const canvas = $('.rm-canvas'), detail = $('.rm-detail');
     const svg = svgEl(canvas, 'svg', {role: 'group', 'aria-label': tr('Explore related research', '探索相关研究')});
+    const backgrounds = svgEl(svg, 'g', {'aria-hidden': true, class: 'rm-backgrounds'});
     const under = svgEl(svg, 'g', {'aria-hidden': true, class: 'rm-links'});
     const layer = svgEl(svg, 'g', {class: 'rm-points'});
     const tags = svgEl(svg, 'g', {class: 'rm-tags'});
     const nodes = new Map(), fields = new Map();
     const incident = (edge, n) => edge.a === n || edge.b === n;
     const has = (n, tag) => n.p.area === tag || n.p.also.includes(tag);
-    let width, height, compact, inside = true, frame = 0, last = 0;
+    let width, height, compact, inside = !('IntersectionObserver' in window), frame = 0, last = 0;
     let over = null, focus = null, selected = null, pointer = null, drag = null;
     let ignoreClick = false, previousKey = '';
     const current = () => over || focus || selected;
@@ -117,11 +134,12 @@
       marks.push(target);
     }
     data.areas.forEach(({id}) => {
+      const region = svgEl(backgrounds, 'path', {class: 'rm-region rm-' + id});
       const el = svgEl(tags, 'g', {class: 'rm-tag rm-' + id, tabindex: 0, role: 'button',
         'aria-label': id, 'aria-pressed': false});
       svgEl(el, 'rect', {x: -50, y: -25, width: 100, height: 50, class: 'rm-hit'});
       svgEl(el, 'text', {'text-anchor': 'middle', y: 9}).textContent = id;
-      const field = {tag: id, el};
+      const field = {tag: id, el, region, scale: axis(1)};
       fields.set(id, field);
       bind(field);
     });
@@ -152,11 +170,53 @@
       const cross = a.p.area !== b.p.area;
       const path = svgEl(under, 'path', {class: 'rm-edge ' + (cross ? 'rm-between' : 'rm-within rm-'+a.p.area),
         'data-from': c.from, 'data-to': c.to, 'pathLength': 1});
-      const e = {a, b, cross, path, note: c[lang]};
+      const e = {a, b, cross, path, note: c[lang], order: c.preview};
       a.links.set(b, e);
       b.links.set(a, e);
       return e;
     });
+    // Trace a small selection of real edges. Passive previews never take
+    // focus, change the selection, open details or update the live region.
+    const tour = edges.filter(e => e.order).sort((a,b) => a.order-b.order);
+    const trace = svgEl(under, 'path', {pathLength: 1, class: 'rm-trace'});
+    const motion = $('.rm-motion');
+    let preview = null, next = 0, timer = 0, paused = false;
+    function schedulePreview(delay) {
+      clearTimeout(timer);
+      if (preview) {
+        preview = null;
+        trace.removeAttribute('d');
+        trace.setAttribute('class','rm-trace');
+        labelAround(null);
+        targets();
+      }
+      if (!tour.length || current() || drag || paused || reduced.matches || document.hidden || !inside) return;
+      timer = setTimeout(() => {
+        preview = tour[next];
+        next = (next + 1) % tour.length;
+        trace.setAttribute('d', curve(preview));
+        trace.setAttribute('class','rm-trace rm-' + preview.a.p.area + ' is-running');
+        labelAround(preview.a);
+        targets();
+        timer = setTimeout(() => schedulePreview(650), 3200);
+      }, delay);
+    }
+    function updateMotion() {
+      motion.hidden = !tour.length || reduced.matches;
+      motion.classList.toggle('is-paused', paused);
+      const text = paused ? tr('Play connection highlights','播放关联动效') : tr('Pause connection highlights','暂停关联动效');
+      motion.setAttribute('aria-label',text);
+      motion.title = text;
+      schedulePreview(350);
+      targets();
+    }
+    motion.addEventListener('click', () => { paused = !paused; updateMotion(); });
+    function samplePath(path) {
+      const points = [], length = path.getTotalLength();
+      for (let d=0; d<length; d+=5) points.push(path.getPointAtLength(d));
+      return points;
+    }
+    let boundaries = [];
     function layout() {
       compact = root.clientWidth < 660;
       width = compact ? 360 : 1000;
@@ -172,17 +232,14 @@
           n.x = axis(n.bx); n.y = axis(n.by);
           n.hit.setAttribute('r', Math.min(32, Math.max(22, 22 / scale)));
         } else {
+          n.region.setAttribute('d', contours[n.tag][compact ? 1 : 0]);
           n.el.setAttribute('transform', 'translate(' + n.bx + ' ' + n.by + ')');
         }
       });
       // Cache samples only when the underlying layout changes.
       edges.forEach(e => e.path.setAttribute('d',curve(e)));
-      edges.forEach(e => {
-        e.samples = [];
-        if (compact) return;
-        const length = e.path.getTotalLength();
-        for (let d=0; d<length; d+=9) e.samples.push(e.path.getPointAtLength(d));
-      });
+      edges.forEach(e => { e.samples = compact ? [] : samplePath(e.path); });
+      boundaries = compact ? [] : [...fields.values()].flatMap(f => samplePath(f.region));
       previousKey = '';
       refresh();
     }
@@ -200,6 +257,10 @@
       const dt = last ? Math.min(.05, (time-last)/1000) : 1/60;
       const snap = reduced.matches || document.hidden || !inside;
       let moving = false;
+      fields.forEach(f => {
+        moving = step(f.scale, dt, snap) || moving;
+        f.region.style.transform = 'scale(' + f.scale.value + ')';
+      });
       nodes.forEach(n => {
         if (!drag || drag.node !== n || !drag.moved) {
           moving = step(n.x, dt, snap) || moving;
@@ -215,11 +276,16 @@
         }
       });
       edges.forEach(e => e.path.setAttribute('d', curve(e)));
+      if (preview) trace.setAttribute('d', curve(preview));
       last = moving ? time : 0;
       if (moving) wake();
     }
     function targets() {
       const main = activeNode(), field = activeTag();
+      fields.forEach(f => {
+        const active = main ? has(main, f.tag) : field === f.tag;
+        f.scale.target = active && !reduced.matches ? (compact ? 1.018 : 1.035) : 1;
+      });
       nodes.forEach(n => {
         const paired = selected?.p && selected.links.has(main);
         const related = paired ? n === selected : main && main.links.has(n);
@@ -235,7 +301,8 @@
         }
         n.x.target = reduced.matches ? n.bx : x;
         n.y.target = reduced.matches ? n.by : y;
-        n.r.target = main === n ? 1.48 : related ? 1.17 : (!main && has(n, field) ? 1.13 : 1);
+        const featured = preview && incident(preview,n);
+        n.r.target = main === n ? 1.48 : related || featured ? 1.17 : (!main && has(n, field) ? 1.13 : 1);
       });
       wake();
     }
@@ -244,7 +311,7 @@
     // font metrics against tag names, points, and earlier names. A phone has
     // room for one caption and the related links below the plot.
     function labelAround(main) {
-      nodes.forEach(n => { n.place = null; n.label.classList.remove('is-visible','is-main'); });
+      nodes.forEach(n => { n.place = null; n.label.classList.remove('is-visible','is-main','is-preview'); });
       if (!main || drag?.moved || compact) return;
       const scale = canvas.clientWidth/width;
       const blocks = marks.map(m => {
@@ -252,12 +319,13 @@
         const h = m.p ? r : 20 * scale;
         return [m.bx*scale-r, m.by*scale-h, m.bx*scale+r, m.by*scale+h];
       });
-      const candidates = [[0,-1],[0,1],[-1,0],[1,0],[-1,-1],[1,-1],[-1,1],[1,1]];
+      const candidates = [[0,-1],[0,1],[-1,0],[1,0],[0,-1.55],[0,1.55],[-1,-1],[1,-1],[-1,1],[1,1]];
       const pair = selected?.p && selected.links.get(main);
-      const list = pair ? [main,selected] : [main, ...main.links.keys()];
-      const samples = (pair ? [pair] : [...main.links.values()]).flatMap(e => e.samples);
+      const list = preview ? [preview.a,preview.b] : pair ? [main,selected] : [main, ...main.links.keys()];
+      const samples = (preview ? edges : pair ? [pair] : [...main.links.values()]).flatMap(e => e.samples);
       const sizes = list.map(n => {
-        n.label.classList.toggle('is-main',n === main);
+        n.label.classList.toggle('is-main',!preview && n === main);
+        n.label.classList.toggle('is-preview',!!preview);
         return n;
       }).map(n => [n.label.offsetWidth,n.label.offsetHeight]);
       for (const n of list) {
@@ -272,6 +340,9 @@
           const overlap = blocks.some(r => r[0]<box[2]+2 && r[1]<box[3]+2 && r[2]>left-2 && r[3]>top-2);
           if (overlap) continue;
           let cost = Math.abs(a)*2 + Math.abs(b) + (b===1 ? .5 : 0) + (a*(n.bx-width/2)<0 ? 1 : 0);
+          // Keep type off the boundary between the paper and a tinted region.
+          if (boundaries.some(pt => pt.x*scale>left-2 && pt.x*scale<left+w+2 &&
+              pt.y*scale>top-2 && pt.y*scale<top+h+2)) cost += 3;
           for (const pt of samples) {
             if (pt.x*scale>left-6 && pt.x*scale<left+w+6 && pt.y*scale>top-6 && pt.y*scale<top+h+6) cost += 5;
           }
@@ -290,6 +361,7 @@
       const key = [n?.p.id,field,selected?.p?.id,selected?.tag,!!drag?.moved].join('|');
       if (key === previousKey) return;
       previousKey = key;
+      schedulePreview(1800);
       const pair = selected?.p && n ? selected.links.get(n) : null;
       const highlighted = new Set();
       const direct = new Set();
@@ -313,9 +385,13 @@
         q.el.setAttribute('aria-expanded', String(q === selected));
       });
       fields.forEach(f => {
+        const active = n ? has(n, f.tag) : field === f.tag;
+        const dim = !!field && ![...direct,...highlighted].some(q => q.p.area === f.tag);
         f.el.setAttribute('aria-pressed',String(selected === f));
-        f.el.classList.toggle('is-current', field === f.tag || !!n?.p.also.includes(f.tag));
-        f.el.classList.toggle('is-dim', !!field && ![...direct,...highlighted].some(q => q.p.area === f.tag));
+        f.el.classList.toggle('is-current', active);
+        f.el.classList.toggle('is-dim', dim);
+        f.region.classList.toggle('is-current', active);
+        f.region.classList.toggle('is-dim', dim);
       });
       edges.forEach(e => {
         const strong = pair ? e === pair : n ? incident(e,n) : !!field && (highlighted.has(e.a) || highlighted.has(e.b));
@@ -441,12 +517,13 @@
     document.addEventListener('click',e => {
       if (selected && !e.composedPath().includes(root)) choose(null,false);
     });
-    reduced.addEventListener('change',targets);
-    document.addEventListener('visibilitychange',wake);
+    reduced.addEventListener('change',updateMotion);
+    document.addEventListener('visibilitychange',() => { schedulePreview(650); wake(); });
     $('.rm-visual').hidden=false;
     $('.rm-legend').hidden=false;
     $('.rm-directory').open=false;
     layout();
+    updateMotion();
     let lastWidth=root.clientWidth;
     new ResizeObserver(() => {
       if (lastWidth !== root.clientWidth && root.clientWidth) {
@@ -455,9 +532,11 @@
       }
     }).observe(root);
     if ('IntersectionObserver' in window) new IntersectionObserver(entries => {
-      inside=entries[0].isIntersecting; wake();
-    }).observe(canvas);
-    document.fonts?.ready.then(() => labelAround(activeNode()));
+      inside=entries[0].intersectionRatio >= .35;
+      schedulePreview(650);
+      wake();
+    }, {threshold:.35}).observe(canvas);
+    document.fonts?.ready.then(() => labelAround(activeNode() || preview?.a));
   }
   document.querySelectorAll('[data-research-map]').forEach(mount);
 }());

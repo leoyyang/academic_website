@@ -1,4 +1,5 @@
 <p class="paper-meta">
   <span>{{ range $i, $author := .Params.authors }}{{ if $i }}, {{ end }}{{ if in (slice "Leo Yang" "Leo Y. Yang" "杨阳") $author }}<strong>{{ $author }}</strong>{{ else }}{{ $author }}{{ end }}{{ end }}</span>
-  <span class="paper-status">{{ if and (in .Params.publication_types "3") (not .Params.publication_highlight) }}{{ .Params.publication | default "Working paper" }}{{ else }}<span class="paper-journal">{{ .Params.publication | default "Publication" }}</span>{{ end }} · {{ .Date.Format "2006" }}</span>
+  {{ $status := partial "research/paper-status.html" . }}
+  <span class="paper-status">{{ if and (in .Params.publication_types "3") (not .Params.workshop) }}{{ $status }}{{ else }}<span class="paper-journal">{{ $status }}</span>{{ end }} · {{ .Date.Format "2006" }}</span>
 </p>

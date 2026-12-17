@@ -25,10 +25,6 @@ publishDate: "2026-02-17T00:00:00Z"
 # 7 = Thesis; 8 = Patent
 publication_types: ["3"]
 
-# Publication name and optional abbreviated publication name.
-publication: "Preprint · arXiv:2602.16733v3"
-# publication_short: Working Paper
-
 abstract: "ReproAI retrieves replication materials, reconstructs software environments, runs the original code, and compares the resulting regression point estimates with those in the paper. In a stratified sample of 384 studies from three political science journals, 254 had accessible data and executable code. In 193 of those 254 studies (76.0%), every assessed main-text regression coefficient matched at the precision shown in the paper. The check does not cover all research outputs or establish that the scientific conclusions are correct. These results refer to the June 2026 preprint (v3)."
 
 # Summary. An optional shortened abstract.
@@ -44,14 +40,12 @@ featured: true
 
 # Custom links (uncomment lines below)
 links:
-- name: "arXiv (June 2026, v3)"
-  url: "https://arxiv.org/abs/2602.16733v3"
+- name: "arXiv"
+  url: "https://arxiv.org/abs/2602.16733"
   icon_pack: "ai"
   icon: "arxiv"
-- name: "Earlier preprint (OSF)"
+- name: "OSF"
   url: "https://osf.io/preprints/socarxiv/ru5fa_v1"
-  icon_pack: "ai"
-  icon: "arxiv"
 - name: "Demo"
   url: "https://youtu.be/lhSIOPSxKc0"
   icon_pack: "fab"

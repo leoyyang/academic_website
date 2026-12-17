@@ -19,7 +19,7 @@
     {{ $fullTitle = $page.Title }}
     {{ $published = gt (len (intersect ($page.Params.publication_types | default slice) (slice "1" "2" "5" "6"))) 0 }}
     {{ $tags = $page.Params.tags | default slice }}
-    {{ $venue = $page.Params.publication | default (cond $zh "工作论文" "Working paper") }}
+    {{ $venue = partial "research/paper-status.html" $page }}
     {{ if not $description }}{{ $description = $page.Params.summary | default $page.Summary | plainify }}{{ end }}
   {{ else if .related_paper }}
     {{ $sourceSite := index (where $sites "Language.Lang" "en") 0 }}
@@ -54,6 +54,12 @@
       <span><i class="rm-solid"></i>{{ if $zh }}已发表／待刊{{ else }}Published / forthcoming{{ end }}</span>
       <span><i></i>{{ if $zh }}工作论文{{ else }}Working paper{{ end }}</span>
       <span><i class="rm-diamond"></i>{{ if $zh }}工具{{ else }}Tool{{ end }}</span>
+      <button class="rm-motion" type="button" hidden>
+        <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true">
+          <path class="rm-pause" d="M4 3h2.5v10H4zM9.5 3H12v10H9.5z"/>
+          <path class="rm-play" d="M4 2.5 13 8l-9 5.5z"/>
+        </svg>
+      </button>
     </p>
   </div>
   <div class="rm-visual" hidden>

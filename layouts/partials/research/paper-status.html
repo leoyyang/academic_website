@@ -1,0 +1,9 @@
+{{/* Presentation credit belongs on the card, never in the journal citation. */}}
+{{ $status := .Params.publication | default "" }}
+{{ if in .Params.publication_types "3" }}
+  {{ if or (not $status) (findRE `(?i)^(working paper$|preprint\b|arxiv\b)` $status) }}
+    {{ $status = cond (eq site.Language.Lang "zh") "工作论文" "Working paper" }}
+  {{ end }}
+  {{ with .Params.workshop }}{{ $status = . }}{{ end }}
+{{ end }}
+{{ return ($status | default "Publication") }}
